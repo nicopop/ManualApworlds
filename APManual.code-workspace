@@ -27,6 +27,7 @@
             "request": "launch",
             "program": "${workspaceFolder:Archipelago-Tests}${/}Generate.py",
             "consoleName": "Archipelago Generate",
+            "cwd": "${workspaceFolder:ManualApworlds-Current}",
             "justMyCode": true
         },
         {
@@ -41,6 +42,7 @@
                 "--spoiler", "2",
                 //"--log_level", "DEBUG",
             ],
+            "cwd": "${workspaceFolder:ManualApworlds-Current}",
             "justMyCode": true
         },
         {
@@ -50,6 +52,7 @@
             "program": "${workspaceFolder:Archipelago-Tests}${/}fuzz.py",
             "consoleName": "Archipelago Fuzzing",
             "args": " -r 500 -g manual_pikmin4_nicopopxd",
+            "cwd": "${workspaceFolder:ManualApworlds-Current}",
             "justMyCode": true
         },
         {
@@ -59,6 +62,7 @@
             "program": "${workspaceFolder:Archipelago-Tests}${/}fuzz.py",
             "consoleName": "Archipelago Fuzzing",
             "args": " -r 500 -g manual_pikmin4_nicopopxd --hook worlds.tracker.fuzzer_hook:Hook",
+            "cwd": "${workspaceFolder:ManualApworlds-Current}",
             "justMyCode": true
         },
         {
@@ -68,6 +72,7 @@
             "program": "${workspaceFolder:Archipelago-Tests}${/}fuzz.py",
             "consoleName": "Archipelago Fuzzing",
             "args": " -r 500 -g manual_pikmin4_nicopopxd --hook hooks.collect_accessibility_test:Hook",
+            "cwd": "${workspaceFolder:ManualApworlds-Current}",
             "justMyCode": true
         },
         {
@@ -77,6 +82,7 @@
             "program": "${workspaceFolder:Archipelago-Tests}${/}fuzz.py",
             "consoleName": "Archipelago Fuzzing",
             "args": " -r 500 -j6 -g manual_pikmin4_nicopopxd --hook hooks.determinism:Hook",
+            "cwd": "${workspaceFolder:ManualApworlds-Current}",
             "justMyCode": true
         },
         ],

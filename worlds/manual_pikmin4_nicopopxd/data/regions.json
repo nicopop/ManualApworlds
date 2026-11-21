@@ -209,11 +209,116 @@
 
 
     "Serene Shores": {
-        "connects_to": ["SS Night Expeditions"],
+        "connects_to": ["Serene Shores SouthWest", "SS Night Expeditions"],
         "requires": "{EventValue(Sparklium:4000)}"
     },
     "SS Night Expeditions": {
         "requires": "{Night()}"
+    },
+    "Serene Shores SouthWest": {
+        "connects_to": ["Serene Shores South", "Serene Shores West"],
+        "requires": ""
+    },
+    "Serene Shores West": {
+        "_comment": "Goes North and 2 caves (one of em leeds to NorthWest)",
+        "connects_to": ["Serene Shores North", "Subzero Sauna", "Engulfed Castle"],
+        "requires": ""
+    },
+    "Engulfed Castle": {
+        "connects_to": ["Engulfed Castle Floor 2"],
+        "requires": "{OptOne(Engulfed Castle Key:1)} and ({Pikmin(Blue)} or {Pikmin(Glow)})"
+    },
+    "Engulfed Castle Floor 2": {
+        "connects_to": ["Engulfed Castle Floor 3"],
+        "requires": "{DirtWall()} and {OptOne(Engulfed Castle Key:2)}"
+    },
+    "Engulfed Castle Floor 3": {
+        "connects_to": ["Engulfed Castle Floor 4"],
+        "requires": "{OptOne(Engulfed Castle Key:3)}"
+    },
+    "Engulfed Castle Floor 4": {
+        "connects_to": ["Engulfed Castle Floor 5"],
+        "requires": "{OptOne(Engulfed Castle Key:4)}"
+    },
+    "Engulfed Castle Floor 5": {
+        "connects_to": ["Serene Shores NorthWest"],
+        "requires": "{OptOne(Engulfed Castle Key:5)}"
+    },
+    "Subzero Sauna": {
+        "connects_to": ["Subzero Sauna Floor 2"],
+        "requires": "{OptOne(Subzero Sauna Key:1)}"
+    },
+    "Subzero Sauna Floor 2": {
+        "connects_to": ["Subzero Sauna Floor 3"],
+        "requires": "{FreezeBlob()} and {IceGate()} and {OptOne(Subzero Sauna Key:2)}"
+    },
+    "Subzero Sauna Floor 3": {
+        "requires": "{FreezeWater(10, Yes)} and {OptOne(Subzero Sauna Key:3)}"
+    },
+    "Serene Shores South": {
+        "_comment": "AKA Castle goes north and 2 caves",
+        "connects_to": ["Serene Shores North", "Seafloor Resort", "Below-Grade Discotheque"],
+        "requires": ""
+    },
+    "Seafloor Resort": {
+        "connects_to": ["Seafloor Resort Floor 2"],
+        "requires": "{OptOne(Seafloor Resort Key:1)}"
+    },
+    "Seafloor Resort Floor 2": {
+        "connects_to": ["Seafloor Resort Floor 3"],
+        "requires": "{OptOne(Seafloor Resort Key:2)}"
+    },
+    "Seafloor Resort Floor 3": {
+        "connects_to": ["Seafloor Resort Floor 4"],
+        "requires": "{OptOne(Seafloor Resort Key:3)}"
+    },
+    "Seafloor Resort Floor 4": {
+        "connects_to": [],
+        "requires": "{OptOne(Seafloor Resort Key:4)} and |SR3 Exit DirtWall|"
+    },
+    "Below-Grade Discotheque": {
+        "connects_to": ["Below-Grade Discotheque Floor 2"],
+        "requires": "{OptOne(Below-Grade Discotheque Key:1)} and ({HeadLamp()} or |[UT OOL]|)"
+    },
+    "Below-Grade Discotheque Floor 2": {
+        "connects_to": ["Below-Grade Discotheque Floor 3"],
+        "requires": "{OptOne(Below-Grade Discotheque Key:2)} and {Build()}"
+    },
+    "Below-Grade Discotheque Floor 3": {
+        "connects_to": ["Below-Grade Discotheque Floor 3 Paper Bag"],
+        "requires": "{OptOne(Below-Grade Discotheque Key:3)}"
+    },
+    "Below-Grade Discotheque Floor 3 Paper Bag": {
+        "connects_to": ["Below-Grade Discotheque Floor 4"],
+        "requires": "{PushBag()}"
+    },
+    "Below-Grade Discotheque Floor 4": {
+        "connects_to": ["Below-Grade Discotheque Floor 5"],
+        "requires": "{OptOne(Below-Grade Discotheque Key:4)}"
+    },
+    "Below-Grade Discotheque Floor 5": {
+        "connects_to": [],
+        "requires": "{OptOne(Below-Grade Discotheque Key:5)} and |BGD4 Bridge|"
+    },
+    "Serene Shores North": {
+        "_comment": "AKA Center",
+        "connects_to": ["Serene Shores West", "Serene Shores East", "Serene Shores NorthEast", "Serene Shores South"],
+        "requires": ""
+    },
+    "Serene Shores East": {
+        "_comment": "Mostly underwater has a Dandori and flarlic",
+        "connects_to": [],
+        "requires": ""
+    },
+    "Serene Shores NorthWest": {
+        "_comment": "Accessible thru underwater cave West TBD",
+        "connects_to": [],
+        "requires": ""
+    },
+    "Serene Shores NorthEast": {
+        "_comment": "Mostly underwater, TODO verify if short freeze work",
+        "connects_to": [],
+        "requires": "{CanLiftOverWater(80, 2, 1)} or "
     },
     "Hero's Hideaway":
     {

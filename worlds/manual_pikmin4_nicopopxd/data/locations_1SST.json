@@ -154,7 +154,8 @@
         {
             "name": "SST Crush South Paper Bag",
             "region": "Sun-Speckled Terrace South",
-            "category": [ "Sun-Speckled Terrace" ]
+            "category": [ "Sun-Speckled Terrace" ],
+            "requires": "{CrushBag()}"
         },
         {
             "name": "SST Get the Yellow Onion",
@@ -307,7 +308,7 @@
             "name": "AS2 Rescue",
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways", "SST Complete"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "End Of Cave", "requires": ""}
             ],
             "region": "Aquiferous Summit Floor 2 Past Stairs",
@@ -352,7 +353,7 @@
             "region": "Last-Frost Cavern",
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways", "SST Complete"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "End Of Cave"}
             ],
             "category": [ "Sun-Speckled Terrace" ],
@@ -434,7 +435,7 @@
             "region": "Industrial Maze Floor 2 Post Electrical Gate",
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways", "SST Complete"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "End Of Cave", "requires": ""}
             ],
             "category": [ "Sun-Speckled Terrace" ],
@@ -476,7 +477,7 @@
             "name": "HH2 Rescue",
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways", "SST Complete"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "End Of Cave"}
             ],
             "region": "Hectic Hollows Floor 2",
@@ -572,7 +573,7 @@
             "region": "Crackling Cauldron Floor 2",
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways", "SST Complete"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "End Of Cave", "requires": ""}
             ],
             "category": [ "Sun-Speckled Terrace" ]

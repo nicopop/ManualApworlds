@@ -31,7 +31,8 @@ class Night(Rule["ManualWorld"], game=game_name):
     level:int = 1
     def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
         pikmin = min(self.level * 2, 10)
-        return And(Castaway("Yonny"), Has("Glow Pikmins", pikmin)).resolve(world)
+        boosted= max(self.level, 2)
+        return And(Castaway("Yonny"), Or(Has("Glow Pikmins", pikmin), Has("Glow Pikmins", boosted) & CanBoost())).resolve(world)
 
 def _RequiredPup(weight: int) -> int:
     import bisect
@@ -47,32 +48,37 @@ def _PupToWeight(item:int) -> int:
         return buff_strenghts[item-1]
     return buff_strenghts[-1]
 
-def _Castaway(name: str) -> tuple[str, int]:
-    RESCUED: tuple[str, ...] = (
-        "Russ", "Schnauz", "Kingsly", "Dingo", "Dalmo", "François", "Pitunia", "Yonny", "Puddle", "Mika",
-        "Sy", "Sheeba", "Muggs", "Keesh", "Osa", "Frisé", "Kaia", "Vonda", "Twyla", "Don Bergman",
-        "Bernise", "Yorke", "Horatio", "Nelle", "Sammy", "Wolfgang"
-        )
-    BATTLE_LEAFLINGS: tuple[str, ...] = "Dash", "Corgwin", "Bernard", "Olimar"
-    LEAFLINGS: tuple[str, ...] = (
-        "Jin", "Chet", "Patch", "Chewy", "Molly", "Santi", "Kayz", "Kit", "Komo", "Alpin",
-        "Chowder", "Lapi", "Ren", "Boris", "Grace", "Fawks", "Beaux"
-        )
-    EVENTS: tuple[str, ...] = "Louie",
-    if name in RESCUED:
-        return "Rescue", RESCUED.index(name) + 3
-    elif name in BATTLE_LEAFLINGS:
-        return "Battle Leafling Cured", BATTLE_LEAFLINGS.index(name) + 1
-    elif name in LEAFLINGS:
-        return "Leafling Cured", LEAFLINGS.index(name) + 1
-    elif name in EVENTS:
-        return name, 1
-    raise ValueError(f"'{name}' is not a Known Castaway")
 
+@dataclasses.dataclass()
+class CompleteTreasureCategory(Rule["ManualWorld"], game=game_name):
+    category: str
+    def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
+        # TODO check if recent update made NGP trigger this on the first of each category or not at all or if its my save that is f'd
+        return AllUniqueFromCategory(self.category).resolve(world)
+
+
+@dataclasses.dataclass()
+class AllUniqueFromCategory(Rule["ManualWorld"], game=game_name):
+    category: str
+    def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
+        treasures = sorted(world.item_and_event_name_groups[self.category.strip()])
+        return HasFromListUnique(*treasures, count=len(treasures)).resolve(world)
+
+
+@dataclasses.dataclass()
+class HasTreasureUnique(Rule["ManualWorld"], game=game_name):
+    count: str
+    def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
+        requested_count = int(self.count.strip())
+        requested_list = [i for i in sorted(world.event_name_groups["Sparklium"]) if not i.startswith("Completed ")]
+        return HasFromListUnique(*requested_list, count=requested_count).resolve(world)
+
+# region Skills
 SKILL_ORDER = ("Buff", "Buff", "none", "Doggy-Paddle", "none", "Doggy-Paddle", "none", "none", "Command", "none",
             "Chomp", "none", "Chomp", "none", "Buff", "none", "Buff", "none", "Buff", "none",
             "none", "Chomp", "none", "none", "Chomp", "none", "none", "Chomp", "none", "none",
             "Command",) # Order arbitrarily made for non NGP game by feel ;)
+# ? Maybe make it generate randomly on gen or have it be first come first serve when you get a skill Item
 SKILL_HAS_FIRST_FREE = ("Buff", "Doggy-Paddle", "Command", "Chomp", )
 def _Skills(name:str, count:int) -> int:
     """How many Pup Drive Needed for skill"""
@@ -91,7 +97,7 @@ def _Skills(name:str, count:int) -> int:
 @dataclasses.dataclass()
 class SkillRule(Rule["ManualWorld"], game=game_name):
     name: str
-    level: int
+    level: int = 1
     def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
         skill = self.name.removesuffix(" Learned")
         drive = _Skills(skill, self.level)
@@ -117,7 +123,7 @@ def SkillCount(name: str, state:CollectionState, multiworld: MultiWorld, player:
     # TODO TEST THIS MORE
     return min(item_count, indexes)
 
-def Skill(name: str, level: int, state:CollectionState, multiworld: MultiWorld, player: int) -> bool:
+def Skill(name: str, state: CollectionState, multiworld: MultiWorld, player: int, level: int = 1) -> bool:
     world = multiworld.worlds[player]
     skill = name.removesuffix(" Learned")
     drive = _Skills(skill, level)
@@ -128,6 +134,30 @@ def Skill(name: str, level: int, state:CollectionState, multiworld: MultiWorld, 
         return True
     UT = world.glitches_item_name or "UT OOL"
     return state.has_any_count({UT: 1, "Pup Drive": drive}, player)
+
+# endregion
+# region Castaway
+def _Castaway(name: str) -> tuple[str, int]:
+    RESCUED: tuple[str, ...] = (
+        "Russ", "Schnauz", "Kingsly", "Dingo", "Dalmo", "François", "Pitunia", "Yonny", "Puddle", "Mika",
+        "Sy", "Sheeba", "Muggs", "Keesh", "Osa", "Frisé", "Kaia", "Vonda", "Twyla", "Don Bergman",
+        "Bernise", "Yorke", "Horatio", "Nelle", "Sammy", "Wolfgang"
+        )
+    BATTLE_LEAFLINGS: tuple[str, ...] = "Dash", "Corgwin", "Bernard", "Olimar"
+    LEAFLINGS: tuple[str, ...] = (
+        "Jin", "Chet", "Patch", "Chewy", "Molly", "Santi", "Kayz", "Kit", "Komo", "Alpin",
+        "Chowder", "Lapi", "Ren", "Boris", "Grace", "Fawks", "Beaux"
+        )
+    EVENTS: tuple[str, ...] = "Louie",
+    if name in RESCUED:
+        return "Rescue", RESCUED.index(name) + 3
+    elif name in BATTLE_LEAFLINGS:
+        return "Battle Leafling Cured", BATTLE_LEAFLINGS.index(name) + 1
+    elif name in LEAFLINGS:
+        return "Leafling Cured", LEAFLINGS.index(name) + 1
+    elif name in EVENTS:
+        return name, 1
+    raise ValueError(f"'{name}' is not a Known Castaway")
 
 @dataclasses.dataclass()
 class Castaways(Rule["ManualWorld"], game=game_name):
@@ -170,7 +200,7 @@ class Castaway(Rule["ManualWorld"], game=game_name):
     def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
         data = _Castaway(self.name)
         return Has(data[0], data[1], options=self.options).resolve(world)
-
+# endregion
 # region ProgBlockers
 @dataclasses.dataclass()
 class ElectricalGate(Rule["ManualWorld"], game=game_name):
@@ -191,7 +221,7 @@ class ElectricalGate(Rule["ManualWorld"], game=game_name):
 class IceGate(Rule["ManualWorld"], game=game_name):
     def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
         rule: Rule["ManualWorld"] = Or(
-            Pikmin("Red"),
+            Pikmin("Ice"),
             Shop("Pup Thermal Defense"),
             Shop("Thermal Defense") & CanMelee(),
             AnyBomb("WALL")
@@ -229,6 +259,16 @@ class PushBag(Rule["ManualWorld"], game=game_name):
         return True_().resolve(world)
 
 @dataclasses.dataclass()
+class PushBox(Rule["ManualWorld"], game=game_name):
+    def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
+        return True_().resolve(world)
+
+@dataclasses.dataclass()
+class CrushBag(Rule["ManualWorld"], game=game_name):
+    def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
+        return True_().resolve(world)
+
+@dataclasses.dataclass()
 class LowerBridge(Rule["ManualWorld"], game=game_name):
     def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
         return True_().resolve(world)
@@ -244,10 +284,14 @@ class PottedPlant(Rule["ManualWorld"], game=game_name):
         return True_().resolve(world)
 
 @dataclasses.dataclass()
+class HardFight(Rule["ManualWorld"], game=game_name):
+    def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
+        return True_().resolve(world)
+
+@dataclasses.dataclass()
 class FreezeBlob(Rule["ManualWorld"], game=game_name):
     def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
         return Or(Pikmin("Ice"), Bombs("Ice")).resolve(world)
-
 @dataclasses.dataclass()
 class FreezeWater(Rule["ManualWorld"], game=game_name):
     count: int
@@ -261,6 +305,11 @@ class FreezeWater(Rule["ManualWorld"], game=game_name):
         if self.short_duration:
             rule |= Bombs("Ice")
         return rule.resolve(world)
+
+@dataclasses.dataclass()
+class MoldFloor(Rule["ManualWorld"], game=game_name):
+    def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
+        return True_().resolve(world)
 
 @dataclasses.dataclass()
 class FireFloor(Rule["ManualWorld"], game=game_name):
@@ -278,7 +327,7 @@ class FireFloor(Rule["ManualWorld"], game=game_name):
         return rule.resolve(world)
 
 @dataclasses.dataclass()
-class PoisonFloorRule(Rule["ManualWorld"], game=game_name):
+class PoisonFloor(Rule["ManualWorld"], game=game_name):
     can_melee: bool = True
     def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
         rule: Rule["ManualWorld"] = Or(
@@ -287,6 +336,17 @@ class PoisonFloorRule(Rule["ManualWorld"], game=game_name):
         )
         if self.can_melee:
             rule |= CanMelee()
+        return rule.resolve(world)
+
+@dataclasses.dataclass()
+class PoisonMushroom(Rule["ManualWorld"], game=game_name):
+    def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
+        rule: Rule["ManualWorld"] = Or(
+            Pikmin("White"),
+            Shop("Pup Sniff Saver"),
+            CanMelee(),
+            AnyBomb("Wall")
+        )
         return rule.resolve(world)
 # endregion
 # region Items Rules
@@ -304,7 +364,8 @@ class CanMelee(Rule["ManualWorld"], game=game_name):
     def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
         rule: Rule["ManualWorld"] = Or(
             True_(options=[OptionFilter(CanRequireMelee, CanRequireMelee.option_always)]),
-            TripleThreat(options=[OptionFilter(CanRequireMelee, CanRequireMelee.option_with_upgrade)])
+            TripleThreat(options=[OptionFilter(CanRequireMelee, CanRequireMelee.option_with_upgrade)]),
+            options=[OptionFilter(CanRequireMelee, CanRequireMelee.option_never, "ne")]
         )
         return rule.resolve(world)
 @dataclasses.dataclass()
@@ -356,6 +417,8 @@ class Bombs(Rule["ManualWorld"], game=game_name):
 @dataclasses.dataclass()
 class AnyBomb(Rule["ManualWorld"], game=game_name):
     Type: str = ""
+    """Type: ST || DMG || WALL || ALL(default)
+    """
     def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
         requested_type = self.Type.upper()
         if requested_type == "ST":
@@ -371,7 +434,6 @@ class AnyBomb(Rule["ManualWorld"], game=game_name):
 class Pikmin(Rule["ManualWorld"], game=game_name):
     color: str
     weight: int = 1
-    quick: bool = False
     convert_to_item: bool = True
     def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
         weight: int = self.weight
@@ -639,6 +701,34 @@ class CanLiftST(Rule["ManualWorld"], game=game_name):
         return CanLift(self.weight, colors, True, 0).resolve(world)
 
 @dataclasses.dataclass()
+class CanLiftEC(Rule["ManualWorld"], game=game_name):
+    """A rule that checks if the player has enough pikmin + pup to lift an item in Engulfed Castle"""
+    Weight: int
+    """How much does the item weight"""
+    CloseToSurface: bool = True
+    """Is the item close to the surface (for things like pink pikmins)"""
+    PupStatus: int = -1
+    """
+    -1 will adjust based on CloseToSurface
+
+    0. No Oatchi
+    1. Yes Oatchi
+    2. Oatchi need to touch water aka |Doggy-Paddle Learned:1|
+    3. Oatchi need to swim aka |Doggy-Paddle Learned:3|
+    """
+    PurpleIncluded: bool = False
+    def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
+        Weight = self.Weight
+        rule: Rule["ManualWorld"]
+        if self.PupStatus == -1:
+            self.PupStatus = 2 if self.CloseToSurface else 3
+        colors = ["Blue", "Glow"]
+        if self.PurpleIncluded:
+            colors.append("Purple")
+
+        rule = CanLiftInCave(Weight, colors, True, pup_status=self.PupStatus)
+        return rule.resolve(world)
+@dataclasses.dataclass()
 class CanLiftOverWater(Rule["ManualWorld"], game=game_name):
     """A rule that checks if the player has enough pikmin + pup to lift an item over the water"""
     FreezeCount: int
@@ -693,9 +783,33 @@ class CanLiftInWater(Rule["ManualWorld"], game=game_name):
         if self.CloseToSurface:
             colors.append("Pink")
 
-        rule = CanLift(Weight, colors, True, pup_status=self.PupStatus + 1 if self.PupStatus else 0, InACave=self.InACave)
+        rule = CanLift(weight=Weight, excluded_colors=colors, invert_excluded=True,
+                       pup_status=self.PupStatus + 1 if self.PupStatus else 0, InACave=self.InACave)
         return rule.resolve(world)
 
+@dataclasses.dataclass()
+class CanLiftInCave(Rule["ManualWorld"], game=game_name):
+    """A rule that checks if the player has enough pikmin + pup to lift an item"""
+    weight: int | FieldResolver
+    """How much does the item weight"""
+    excluded_colors: str | list[str] = dataclasses.field(default_factory=list)
+    """`;` separated list of pikmin color to include /exclude if `invert_excluded`"""
+    invert_excluded: bool | FieldResolver = False
+    """Should `excluded_color` be used as included instead"""
+    pup_status: int | FieldResolver = 1
+    """
+    0. No Oatchi
+    1. Yes Oatchi # default
+    2. Oatchi might need to touch water aka |Doggy-Paddle Learned:1|
+    3. Oatchi might swim aka |Doggy-Paddle Learned:3|
+    """
+    previous_pikmin: str | dict[str, int] = dataclasses.field(default_factory=dict)
+    """For things like freezing the water"""
+    @override
+    def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
+        return CanLift(weight=self.weight, excluded_colors=self.excluded_colors, invert_excluded=self.invert_excluded,
+                       pup_status=self.pup_status, InACave=True, previous_pikmin=self.previous_pikmin,
+                       options=self.options).resolve(world)
 @dataclasses.dataclass()
 class CanLift(Rule["ManualWorld"], game=game_name):
     """A rule that checks if the player has enough pikmin + pup to lift an item"""
@@ -1027,7 +1141,7 @@ class CanLift(Rule["ManualWorld"], game=game_name):
         def __str__(self) -> str:
             count = f"{self.weight}x " if self.weight > 1 else ""
             Oatchi_str = "Oatchi, " if self.pup_status else ""
-            paddle_needed: int = 0 if self.pup_status < 2 else  1 if self.pup_status == 2 else 3
+            paddle_needed: int = 0 if self.pup_status < 2 else 1 if self.pup_status == 2 else 3
             if paddle_needed:
                 Oatchi_str += f"Doggy-Paddle Learned ({paddle_needed}), "
             sources: str = Oatchi_str

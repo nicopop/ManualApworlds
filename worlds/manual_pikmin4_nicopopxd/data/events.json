@@ -1,10 +1,10 @@
 {
-	"$schema": "Schema/Manual.events.schema.json",
+    "$schema": "Schema/Manual.events.schema.json",
     "data": [
         {
             "name": "FileMetaData",
             "_comment": "Should be removed by the Data.py hook",
-            "extra_files": ["events_Skills.json", "events_Materials.json", "events_Misc.json"],
+            "extra_files": ["events_Skills.json", "events_Misc.json"],
             "disabled": true
         },
         {

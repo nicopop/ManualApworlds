@@ -1,52 +1,1389 @@
 {
     "$schema": "Schema/Manual.locations.schema.json",
-    "Templates": [
-        {
-            "name": "Flarlic",
-            "region": "region",
-            "create_event":
-            [{"name": "Flarlic", "value": {"max_pikmin": 10},
-            "category": ["Pikmins", "X Complete"], "visible": true}],
-            "category": [ "Region" ]
-        },
-        {
-            "name": "Treasure",
-            "create_event": [
-                {"name": "Treasure", "value": {"Sparklium": 0}, "visible": true,
-                "category": ["Sparklium", "Serie", "X Complete"]}
-            ]
-        },
-        {
-            "name": "Rescue",
-            "create_event": [{"name": "Rescue", "visible": true, "category": ["Castaways", "X Complete"]}]
-        },
-
-        {
-            "name": "Beat Battle",
-            "create_event": [
-                {"name": "Battle Leafling", "visible": true, "category": ["Leafling", "SST Complete"]},
-                {"name": "Material Pile","value": {"Material": 30}}
-            ]
-        },
-        {
-            "name": "Beat Dandori",
-            "create_event": [
-                {"name": "Dandori Leafling", "visible": true, "category": ["Leafling", "SST Complete"]},
-                {"name": "Material Reward 30","value": {"Material": 30}}
-            ]
-        }
-    ],
     "data": [
-
+        {
+            "name": "SS Build SouthWest Bridge",
+            "region": "Serene Shores SouthWest",
+            "create_event": [
+                {"name": "Built Something"}
+            ],
+            "category": [ "Serene Shores" ],
+            "requires": "{Build()}"
+        },
         {
             "name": "SS Beat Dandori Castle",
             "description": "SouthWest",
-            "region": "Serene Shores",
+            "region": "Serene Shores SouthWest",
             "create_event": [
                 {"name": "Battle Leafling", "visible": true, "category": ["Leafling", "SS Complete"]}
             ],
             "category": [ "Serene Shores" ],
             "requires": "({FreezeWater(20, True)} or {Build()}) and ({TODO(Dandori Requirement option)} or {Pikmin(Yellow, 20)})"
+        },
+        {
+            "name": "SS SouthWest Dirt Wall Demolished",
+            "region": "Serene Shores SouthWest",
+            "category": [ "Serene Shores" ],
+            "create_event": [
+                {"name": "Material Pile","value": {"Material": 34},
+                "requires": "{DirtWall()} and {FreezeWater(10, true)}"}
+            ],
+            "requires": "{DirtWall()}"
+        },
+        {
+            "name": "SS Chance Totem x2",
+            "description": "Dice",
+            "region": "Serene Shores SouthWest",
+            "_comment": "TODO check if water level changes later",
+            "create_event": [
+                {"name": "Chance Totem", "value": {"Sparklium": 20}, "visible": true,
+                "category": ["Sparklium", "Hands of Fate", "SS Complete"]},
+                {"name": "Chance Totem", "value": {"Sparklium": 20}, "visible": true,
+                "category": ["Sparklium", "Hands of Fate", "SS Complete"]}
+            ],
+            "requires": "{DirtWall()} and {BreakPot()} and {CanLiftOverWater(10, 2)}",
+            "category": [ "Serene Shores" ]
+        },
+
+        {
+            "name": "SS Emperor Whistle",
+            "create_event": [
+                {"name": "Emperor Whistle", "value": {"Sparklium": 80},
+                "category": ["Sparklium", "Soulful Musician", "SS Complete"], "visible": true}
+            ],
+            "region": "Serene Shores South",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Stellar Extrusion",
+            "description": "Star Fruit South",
+            "create_event": [
+                {"name": "Stellar Extrusion", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Tropical Pickings", "SS Complete"], "visible": true},
+                {"name": "Material Pile","value": {"Material": 35},
+                "requires": ""}
+
+            ],
+            "region": "Serene Shores",
+            "requires": "{Pikmin(Yellow)} or {TODO(Wall Dash)}",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Foolish Fruit",
+            "description": "Eggplant",
+            "region": "Serene Shores South",
+            "create_event": [
+                {"name": "Foolish Fruit", "value": {"Sparklium": 80},
+                "category": ["Sparklium", "Nature's Candy", "SS Complete"], "visible": true}
+            ],
+            "requires": "",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Push South Paper Bag",
+            "region": "Serene Shores South",
+            "category": [ "Serene Shores" ],
+            "requires": "{PushBag()}"
+        },
+        {
+            "name": "SS Kill the Castle's Scorpion",
+            "region": "Serene Shores South",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Fish-Bed Snack",
+            "description": "Dropped by Boss",
+            "region": "Serene Shores South",
+            "create_event": [
+                {"name": "Fish-Bed Snack", "value": {"Sparklium": 80},
+                "category": ["Sparklium", "Gourmet", "SS Complete"], "visible": true}
+            ],
+            "requires": "",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS South Gold Pile",
+            "region": "Serene Shores South",
+            "create_event": [
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Build South Ladder",
+            "region": "Serene Shores South",
+            "create_event": [
+                {"name": "Built Something"}
+            ],
+            "category": [ "Serene Shores" ],
+            "requires": "{Build()}"
+        },
+        {
+            "name": "SS Get the Blue Onion",
+            "region": "Serene Shores South",
+            "create_event": [
+                {"name": "Blue Onion", "visible": true, "category": ["Pikmins", "SS Complete"]}
+            ],
+            "requires": "{Build()} and {Pikmin(Blue, 20)}",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Crimson Banquet",
+            "description": "WaterMellon",
+            "create_event": [
+                {"name": "Crimson Banquet", "value": {"Sparklium": 200},
+                "category": ["Sparklium", "Summer Fruit", "SS Complete"], "visible": true}
+            ],
+            "region": "Serene Shores",
+            "requires": "{FreezeBlob()} and {CanLift(100)}",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS West Potted Plant Pulled",
+            "region": "Serene Shores West",
+            "category": [ "Serene Shores" ],
+            "requires": "{PottedPlant()}"
+        },
+        {
+            "name": "SS Bright Sword",
+            "description": "Yellow Sword",
+            "region": "Serene Shores North",
+            "create_event": [
+                {"name": "Bright Sword", "value": {"Sparklium": 5}, "visible": true,
+                "category": ["Sparklium", "Sword & Shield", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS North Dirt Wall Demolished",
+            "region": "Serene Shores North",
+            "category": [ "Serene Shores" ],
+            "requires": "{DirtWall()}"
+        },
+        {
+            "name": "SS Build West Bridge",
+            "region": "Serene Shores North",
+            "create_event": [
+                {"name": "Built Something"}
+            ],
+            "category": [ "Serene Shores" ],
+            "requires": "{Build()}"
+        },
+        {
+            "name": "SS West Gold Pile",
+            "region": "Serene Shores West",
+            "create_event": [
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS North Gold Pile",
+            "region": "Serene Shores North",
+            "create_event": [
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS West Dirt Wall Demolished",
+            "region": "Serene Shores West",
+            "category": [ "Serene Shores" ],
+            "requires": "{DirtWall()}"
+        },
+        {
+            "name": "SS Fishy Bed",
+            "description": "Sponge",
+            "region": "Serene Shores West",
+            "create_event": [
+                {"name": "Fishy Bed", "value": {"Sparklium": 110}, "visible": true,
+                "category": ["Sparklium", "Bedtime", "SS Complete"]}
+            ],
+            "requires": "{DirtWall()}",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Lamp of Inspiration",
+            "description": "Statue of liberty",
+            "region": "Serene Shores West",
+            "create_event": [
+                {"name": "Lamp of Inspiration", "value": {"Sparklium": 300}, "visible": true,
+                "category": ["Sparklium", "Ancient Secrets", "SS Complete"]}
+            ],
+            "requires": "{Pikmin(Yellow, 20)} or {TODO(Wall Dash)}",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Orbital Communication Sphere",
+            "description": "Golf Ball",
+            "region": "Serene Shores West",
+            "create_event": [
+                {"name": "Orbital Communication Sphere", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Recreation Recollection", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Mock Bottom",
+            "description": "Peach",
+            "create_event": [
+                {"name": "Mock Bottom", "value": {"Sparklium": 90},
+                "category": ["Sparklium", "Summer Fruit", "SS Complete"], "visible": true}
+            ],
+            "region": "Serene Shores South",
+            "requires": "{CanLiftOverWater(30, 12)}",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Ring-of-Return Shield",
+            "description": "Saturn Pin",
+            "region": "Serene Shores North",
+            "create_event": [
+                {"name": "Ring-of-Return Shield", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Sword & Shield", "SS Complete"], "visible": true}
+            ],
+            "requires": "",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Stately Rubber Cutie x 2",
+            "description": "Ducky",
+            "region": "Serene Shores South",
+            "create_event": [
+                {"name": "Stately Rubber Cutie", "value": {"Sparklium": 20}, "visible": true,
+                "category": ["Sparklium", "Rubber Cutie", "SST Complete"]},
+                {"name": "Stately Rubber Cutie", "value": {"Sparklium": 20}, "visible": true,
+                "category": ["Sparklium", "Rubber Cutie", "SST Complete"]}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Zest Bomb",
+            "_description": "Ducky",
+            "region": "Serene Shores South",
+            "create_event": [
+                {"name": "Zest Bomb", "value": {"Sparklium": 60}, "visible": true,
+                "category": ["Sparklium", "Autumn Harvest", "SST Complete"]}
+            ],
+            "category": [ "Serene Shores" ],
+            "requires": "{CanLiftInWater(7)}"
+        },
+        {
+            "name": "SS Dawn Pustules",
+            "_description": "Ducky",
+            "region": "Serene Shores South",
+            "create_event": [
+                {"name": "Dawn Pustules", "value": {"Sparklium": 110}, "visible": true,
+                "category": ["Sparklium", "Summer Fruit", "SST Complete"]}
+            ],
+            "category": [ "Serene Shores" ],
+            "requires": "{CanLiftInWater(15)}"
+        },
+        {
+            "name": "SS Build East Bridge",
+            "region": "Serene Shores North",
+            "create_event": [
+                {"name": "Built Something"},
+                {"name": "SS East Bridge"}
+            ],
+            "category": [ "Serene Shores" ],
+            "requires": "{Build()} and {Pikmin(Ice)}"
+        },
+
+        {
+            "name": "SS Dapper Rubber Cutie",
+            "description": "Black Ducky",
+            "region": "Serene Shores North",
+            "create_event": [
+                {"name": "Dapper Rubber Cutie", "value": {"Sparklium": 100}, "visible": true,
+                "category": ["Sparklium", "Rubber Cutie", "SST Complete"]}
+            ],
+            "requires": "{FreezeBlob()} and (({CanLiftInWater(3)} and {CanLift(3, , False, 0)}) or (({FreezeWater(30, True)} or |Doggy-Paddle Learned|) and {CanLiftOverWater(30, 3)}))",
+            "requires_RemoveWater": "{FreezeBlob()} and {CanLiftInWater(3)} and {CanLift(3, , False, 0)}",
+            "requires_overWater": "{FreezeBlob()} and ({FreezeWater(30, True)} or |Doggy-Paddle Learned|) and {CanLiftOverWater(30, 3)}",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS East Dirt Wall Demolished",
+            "region": "Serene Shores East",
+            "category": [ "Serene Shores" ],
+            "create_event": [
+                {"name": "SS East Dirt Wall"}
+            ],
+            "requires": "{DirtWall()} and ({Pikmin(Blue)} or {AnyBomb(Wall)} or (|Doggy-Paddle Learned| and {TODO(Wall Dash)}) or |Doggy-Paddle Learned:3|)"
+        },
+        {
+            "name": "SS Giant's Fossil",
+            "description": "Moai",
+            "region": "Serene Shores East",
+            "create_event": [
+                {"name": "Dusty Bed", "value": {"Sparklium": 450}, "visible": true,
+                "category": ["Sparklium", "Ancient Secrets", "SS Complete"]}
+            ],
+            "requires": "|SS East Bridge| or ({CanLiftOverWater(80, 20)} and |SS East Dirt Wall|)",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Slapstick Crescent",
+            "description": "Banana",
+            "region": "Serene Shores East",
+            "create_event": [
+                {"name": "Slapstick Crescent", "value": {"Sparklium": 120}, "visible": true,
+                "category": ["Sparklium", "Tropical Pickings", "SS Complete"]}
+            ],
+            "requires": "(|SS East Bridge| or |SS East Dirt Wall|) and {Skill(Doggy-Paddle)} and {CanLiftOverWater(80, 15)}",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Flarlic",
+            "region": "Serene Shores East",
+            "create_event": [
+                {"name": "Flarlic", "value": {"max_pikmin": 10},
+                "category": ["Pikmins", "SS Complete"], "visible": true},
+                {"name": "Material Pile","value": {"Material": 22}, "requires": "{Pikmin(Blue)}"}
+            ],
+            "requires": "(|SS East Bridge| or |SS East Dirt Wall|) and ({Pikmin(Blue)} or (|Doggy-Paddle Learned:3| and |Buff Learned:2|))",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Beat Test Tubs",
+            "region": "Serene Shores East",
+            "_comment": [
+                "You can go without pikmin",
+                "Pikmin present: Blue, Rock",
+                "Has a dirt wall"
+            ],
+            "create_event": [
+                {
+                    "name": "Dandori Leafling", "visible": true, "category": ["Leafling", "SS Complete"],
+                    "requires": "(|SS East Bridge| or |SS East Dirt Wall|) and ({Pikmin(Blue)} or |Doggy-Paddle Learned:3|)"
+                },
+                {"name": "Material Reward 30","value": {"Material": 30}}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Push NorthWest Bag",
+            "region": "Serene Shores NorthWest",
+            "category": [ "Serene Shores" ],
+            "requires": "{PushBag()}"
+        },
+        {
+            "name": "SS Heroine's Tear",
+            "description": "Banana",
+            "region": "Serene Shores NorthWest",
+            "create_event": [
+                {"name": "Heroine's Tear", "value": {"Sparklium": 90}, "visible": true,
+                "category": ["Sparklium", "Tropical Pickings", "SS Complete"]}
+            ],
+            "requires": "",
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS NorthWest Stately Rubber Cutie",
+            "description": "Ducky",
+            "region": "Serene Shores NorthWest",
+            "create_event": [
+                {"name": "Stately Rubber Cutie", "value": {"Sparklium": 20}, "visible": true,
+                "category": ["Sparklium", "Rubber Cutie", "SST Complete"]}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Lesser Mock Bottom",
+            "region": "Serene Shores NorthWest",
+            "create_event": [
+                {"name": "Lesser Mock Bottom", "value": {"Sparklium": 40}, "visible": true,
+                "category": ["Sparklium", "Summer Fruit", "SST Complete"]}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Ambiguous Hostel",
+            "description": "Ocarina",
+            "region": "Serene Shores NorthWest",
+            "create_event": [
+                {"name": "Ambiguous Hostel", "value": {"Sparklium": 150}, "visible": true,
+                "category": ["Sparklium", "Soulful Musician", "SST Complete"]}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Juicy Gaggle",
+            "region": "Serene Shores NorthWest",
+            "create_event": [
+                {"name": "Juicy Gaggle", "value": {"Sparklium": 20}, "visible": true,
+                "category": ["Sparklium", "Summer Fruit", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Beat Ice-Cross Course",
+            "description": "NorthWest",
+            "_comment": "5 blue, 1 ice",
+            "region": "Serene Shores NorthWest",
+            "create_event": [
+                {
+                    "name": "Dandori Leafling", "visible": true, "category": ["Leafling", "SS Complete"]
+                },
+                {"name": "Material Reward 30","value": {"Material": 30}}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Face Wrinkler",
+            "region": "Serene Shores West",
+            "create_event": [
+                {"name": "Face Wrinkler", "value": {"Sparklium": 50}, "visible": true,
+                "category": ["Sparklium", "Winter Reserve", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Newtolite Shell",
+            "region": "Serene Shores NorthEast",
+            "create_event": [
+                {"name": "Newtolite Shell", "value": {"Sparklium": 400}, "visible": true,
+                "category": ["Sparklium", "Paleontology", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores" ],
+            "requires": "{CanLiftInWater(20)}"
+        },
+        {
+            "name": "SS Mystery Squish Fish",
+            "description": "Choose Wisely",
+            "region": "Serene Shores NorthEast",
+            "create_event": [
+                {"name": "Mystery Squish Fish", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Paleontology", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+        {
+            "name": "SS Princess Pearl",
+            "description": "Burried",
+            "region": "Serene Shores NorthEast",
+            "create_event": [
+                {"name": "Princess Pearl", "value": {"Sparklium": 150},
+                "category": ["Sparklium", "Dazzle", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores" ]
+        },
+
+        {
+            "name": "SR1 Gold Pile",
+            "id": 100,
+            "region": "Seafloor Resort",
+            "create_event": [
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "Ice Pikmin Source", "category": ["Pikmins"]},
+                {"name": "Blue Pikmin Source", "category": ["Pikmins"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": ""
+        },
+        {
+            "name": "SR1 Maestro of Flavor x 2",
+            "region": "Seafloor Resort",
+            "create_event": [
+                {"name": "Maestro of Flavor", "value": {"Sparklium": 80},
+                "category": ["Sparklium", "Gourmet", "SS Complete"], "visible": true},
+                {"name": "Maestro of Flavor", "value": {"Sparklium": 80},
+                "category": ["Sparklium", "Gourmet", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftOverWater(100, 5, 1)}"
+        },
+        {
+            "name": "SR1 False Lollipop",
+            "region": "Seafloor Resort",
+            "create_event": [
+                {"name": "False Lollipop", "value": {"Sparklium": 80},
+                "category": ["Sparklium", "Oral Arguments", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftOverWater(100, 5, 1)}"
+        },
+        {
+            "name": "SR1 Maternal Sculpture",
+            "region": "Seafloor Resort",
+            "create_event": [
+                {"name": "Maternal Sculpture", "value": {"Sparklium": 110},
+                "category": ["Sparklium", "Oral Arguments", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftOverWater(100, 5)}"
+        },
+        {
+            "name": "SR1 Sunseed Berry",
+            "description": "Strawberry",
+            "region": "Seafloor Resort",
+            "category": [ "Serene Shores Caves" ],
+            "create_event": [
+                {"name": "Sunseed Berry", "value": {"Sparklium": 70}, "visible": true,
+                "category": ["Sparklium", "Spring Crop", "SS Complete"]}
+            ],
+            "requires": "|SR1 Valve| or {Pikmin(Blue)}"
+        },
+        {
+            "name": "SR1 Build Valve",
+            "region": "Seafloor Resort",
+            "create_event": [
+                {"name": "Built Something"},
+                {"name": "SR1 Valve"}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{Build()}"
+        },
+        {
+            "name": "SR1 Dirt Wall Demolished",
+            "region": "Seafloor Resort",
+            "create_event": "SR1 DirtWall",
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{DirtWall()}"
+        },
+        {
+            "name": "SR1 Flarlic",
+            "region": "Seafloor Resort",
+            "create_event": [
+                {"name": "Flarlic", "value": {"max_pikmin": 10},
+                "category": ["Pikmins", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "|SR1 DirtWall| and {FreezeBlob()} and ({Pikmin(Blue)} or |SR1 Valve|)"
+        },
+
+        {
+            "name": "SR2 Ice Gate Destroyed",
+            "region": "Seafloor Resort Floor 2",
+            "category": [ "Serene Shores Caves" ],
+            "create_event": [
+                {"name": "SR2 Button", "requires": "|Doggy-Paddle Learned| and {FreezeBlob()}"},
+                {"name": "SR2 IceGate"}
+            ],
+            "requires": "{IceGate()}"
+        },
+        {
+            "name": "SR2 Dapper Blob",
+            "region": "Seafloor Resort Floor 2",
+            "create_event": [
+                {"name": "Dapper Blob", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Tropical Pickings", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftInWater(5, True)} and (|SR2 IceGate| or |SR2 Button| or {Pikmin(Pink)})"
+        },
+        {
+            "name": "SR2 Trap Lid",
+            "region": "Seafloor Resort Floor 2",
+            "create_event": [
+                {"name": "Trap Lid", "value": {"Sparklium": 20},
+                "category": ["Sparklium", "Modern Amenities", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftInWater(5)} and (|SR2 IceGate| or |SR2 Button|)"
+        },
+        {
+            "name": "SR2 Universal Rubber Cutie",
+            "description": "Ducky",
+            "region": "Seafloor Resort Floor 2",
+            "create_event": [
+                {"name": "Universal Rubber Cutie", "value": {"Sparklium": 90}, "visible": true,
+                "category": ["Sparklium", "Rubber Cutie", "SST Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "|SR2 Button| and (|SR2 IceGate| or |SR2 Button| or {Pikmin(Pink)})"
+        },
+        {
+            "name": "SR2 Planetary Rubber Cutie x2",
+            "description": "Ducky",
+            "region": "Seafloor Resort Floor 2",
+            "create_event": [
+                {"name": "Planetary Rubber Cutie", "value": {"Sparklium": 40}, "visible": true,
+                "category": ["Sparklium", "Rubber Cutie", "SST Complete"]},
+                {"name": "Planetary Rubber Cutie", "value": {"Sparklium": 40}, "visible": true,
+                "category": ["Sparklium", "Rubber Cutie", "SST Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "({CanLiftOverWater(100, 5)} and (|SR2 IceGate| or |SR2 Button|)) or ({FreezeBlob()} and {CanLiftOverWater(100, 5, 1)})"
+        },
+        {
+            "name": "SR2 Octoplus x2",
+            "description": "Octopus",
+            "region": "Seafloor Resort Floor 2",
+            "create_event": [
+                {"name": "Octoplus", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Paleontology", "SS Complete"], "visible": true},
+                {"name": "Octoplus", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Paleontology", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftOverWater(100, 2)} and (|SR2 IceGate| or |SR2 Button|)"
+        },
+        {
+            "name": "SR2 Rescue",
+            "region": "Seafloor Resort Floor 2",
+            "create_event": [
+                {"name": "Rescue", "visible": true, "category": ["Castaways", "SS Complete"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
+                {"name": "Material Pile","value": {"Material": 30}, "requires": ""},
+                {"name": "SR2 Rescue"}
+            ],
+            "requires": "{CanLiftOverWater(100, 5)} and (|SR2 IceGate| or |SR2 Button|)",
+            "category": [ "Serene Shores Caves" ]
+        },
+
+        {
+            "name": "SR3 Dirt South Wall Demolished",
+            "region": "Seafloor Resort Floor 3",
+            "create_event": "SR3 DirtWall",
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{DirtWall()}"
+        },
+        {
+            "name": "SR3 Lower Bridge",
+            "region": "Seafloor Resort Floor 3",
+            "create_event": "SR3 South Bridge",
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{LowerBridge()}"
+        },
+        {
+            "name": "SR3 Build Bridge",
+            "region": "Seafloor Resort Floor 3",
+            "create_event": [
+                {"name": "Built Something"},
+                {"name": "SR3 West Bridge"}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{Build()}"
+        },
+        {
+            "name": "SR3 Monster Teeth",
+            "region": "Seafloor Resort Floor 3",
+            "create_event": [
+                {"name": "Monster Teeth", "value": {"Sparklium": 300}, "visible": true,
+                "category": ["Sparklium", "Oral Arguments", "SST Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "({CanLiftOverWater(100, 20, 1)} and ((|SR3 West Bridge| and |SR3 Button|) or |SR3 South Bridge|)) or {CanLiftOverWater(100, 20, 2)}"
+        },
+        {
+            "name": "SR3 Brush of Foolishness",
+            "region": "Seafloor Resort Floor 3",
+            "create_event": [
+                {"name": "Brush of Foolishness", "value": {"Sparklium": 80}, "visible": true,
+                "category": ["Sparklium", "Oral Arguments", "SST Complete"]},
+                {"name": "SR3 Button", "requires": "|SR3 West Bridge| or ({Pikmin(Blue)} or {Pikmin(Ice)} or |Doggy-Paddle Learned|)"}
+
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "(|SR3 West Bridge| and |SR3 Button|) or {CanLiftOverWater(100, 5)}"
+        },
+        {
+            "name": "SR3 Gold Pile",
+            "region": "Seafloor Resort Floor 3",
+            "create_event": [
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "|SR3 West Bridge| or {CanLiftOverWater(100, 10, 0)}"
+        },
+        {
+            "name": "SR3 Hidden Mystery Squish Fish",
+            "description": "Underwater",
+            "region": "Seafloor Resort Floor 3",
+            "create_event": [
+                {"name": "Mystery Squish Fish", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Paleontology", "SS Complete"], "visible": true},
+                {"name": "Material Pile","value": {"Material": 20}, "requires": "{CanLiftInWater(1)}"},
+                {"name": "Material Pile","value": {"Material": 15}, "requires": "{CanLiftInWater(1)}"}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftInWater(2)}"
+        },
+        {
+            "name": "SR3 Mystery Squish Fish x 2",
+            "description": "Underwater",
+            "region": "Seafloor Resort Floor 3",
+            "create_event": [
+                {"name": "Mystery Squish Fish", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Paleontology", "SS Complete"], "visible": true},
+                {"name": "Mystery Squish Fish", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Paleontology", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftInWater(2)}"
+        },
+        {
+            "name": "SR3 Spirit Sword x 3",
+            "region": "Seafloor Resort Floor 3",
+            "create_event": [
+                {"name": "Spirit Sword", "value": {"Sparklium": 5}, "visible": true,
+                "category": ["Sparklium", "Sword & Shield", "SS Complete"]},
+                {"name": "Spirit Sword", "value": {"Sparklium": 5}, "visible": true,
+                "category": ["Sparklium", "Sword & Shield", "SS Complete"]},
+                {"name": "Spirit Sword", "value": {"Sparklium": 5}, "visible": true,
+                "category": ["Sparklium", "Sword & Shield", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftInWater(1)}"
+        },
+        {
+            "name": "SR3 Dirt North Wall Demolished",
+            "region": "Seafloor Resort Floor 3",
+            "create_event": "SR3 Exit DirtWall",
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{DirtWall()} and (|SR3 West Bridge| or ({CanLiftOverWater(100, 10, 0)} or (|Doggy-Paddle Learned| and |SR3 Button|)))"
+        },
+
+        {
+            "name": "SR4 Beat The Frog",
+            "description": "Boss",
+            "region": "Seafloor Resort Floor 4",
+            "create_event": "SR4 Boss",
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{Pikmin(Ice,20)} or {Pikmin(Blue, 20)} or {AnyBomb(DMG)}"
+        },
+        {
+            "name": "SR4 Greed-Inducement Device",
+            "description": "Dropped By Boss",
+            "region": "Seafloor Resort Floor 4",
+            "create_event": [
+                {"name": "Greed-Inducement Device", "value": {"Sparklium": 230},
+                 "category": ["Sparklium", "Gimme Gimme", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "|SR4 Boss| and {CanLiftInWater(15, True)}"
+        },
+        {
+            "name": "SR4 Rescue",
+            "create_event": [
+                {"name": "Rescue", "visible": true, "category": ["Castaways", "SS Complete"]},
+                {"name": "SR4 Rescue"},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
+                {"name": "End Of Cave", "requires": "|SR2 Rescue| and |SR4 Rescue|"}
+            ],
+            "region": "Below-Grade Discotheque Floor 5",
+            "requires": "|SR4 Boss| and {CanLiftOverWater(100, 3, 2)}",
+            "category": [ "Serene Shores Caves" ]
+        },
+
+
+        {
+            "name": "BGD1 Thrill-Ride Track",
+            "id": 200,
+            "description": "Rail",
+            "region": "Below-Grade Discotheque",
+            "create_event": [
+                {"name": "Thrill-Ride Track", "value": {"Sparklium": 150},
+                "category": ["Sparklium", "Roundabout Express", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "BGD1 Sphere of Vitality",
+            "description": "Ball #5",
+            "region": "Below-Grade Discotheque",
+            "create_event": [
+                {"name": "Sphere of Vitality", "value": {"Sparklium": 110},
+                 "category": ["Sparklium", "Sacred Sphere", "SS Complete"], "visible": true},
+                {"name": "Material Pile","value": {"Material": 15}}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": ""
+        },
+        {
+            "name": "BGD1 Build Stairs",
+            "region": "Below-Grade Discotheque",
+            "create_event": [{"name": "Built Something"}],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{Build()}"
+        },
+        {
+            "name": "BGD1 Sphere of Truth",
+            "description": "White Ball",
+            "region": "Below-Grade Discotheque",
+            "create_event": [
+                {"name": "Sphere of Truth", "value": {"Sparklium": 110},
+                 "category": ["Sparklium", "Sacred Sphere", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{Build()} and {Pikmin(Yellow)}"
+        },
+        {
+            "name": "BGD2 Electrical Gate Destroyed",
+            "region": "Below-Grade Discotheque Floor 2",
+            "create_event": [{"name": "Yellow Pikmin Source", "category": ["Pikmins"], "requires": ""}],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{ElectricalGate()}"
+        },
+        {
+            "name": "BGD2 Soul Reverberator",
+            "description": "Remote",
+            "region": "Below-Grade Discotheque Floor 2",
+            "create_event": [
+                {"name": "Soul Reverberator", "value": {"Sparklium": 230},
+                 "category": ["Sparklium", "Ultra-Hyper-Technology", "SS Complete"], "visible": true},
+                {"name": "Material Pile","value": {"Material": 15}}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{Build()} and {Pikmin(Yellow)}"
+        },
+        {
+            "name": "BGD2 Olfactory Sculpture",
+            "description": "Candle",
+            "region": "Below-Grade Discotheque Floor 2",
+            "create_event": [
+                {"name": "Olfactory Sculpture", "value": {"Sparklium": 150},
+                 "category": ["Sparklium", "Dazzle", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{Build()} and {Pikmin(Yellow)}"
+        },
+        {
+            "name": "BGD3 Dig the Hole Shortcut",
+            "region": "Below-Grade Discotheque Floor 3",
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{DigHole()}"
+        },
+        {
+            "name": "BGD3 Gold Pile",
+            "region": "Below-Grade Discotheque Floor 3",
+            "create_event": [
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{DigHole()}"
+        },
+        {
+            "name": "BGD3 Push The Paper Bag",
+            "region": "Below-Grade Discotheque Floor 3 Paper Bag",
+            "create_event": [{"name": "Pink Pikmin Source", "category": ["Pikmins"], "requires": ""}],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{PushBag()}"
+        },
+        {
+            "name": "BGD3 Turn-of-Events Track",
+            "description": "Rail",
+            "region": "Below-Grade Discotheque Floor 3 Paper Bag",
+            "create_event": [
+                {"name": "Turn-of-Events Track", "value": {"Sparklium": 150},
+                "category": ["Sparklium", "Roundabout Express", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "BGD4 Dirt Wall Demolished",
+            "region": "Below-Grade Discotheque Floor 4",
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{DirtWall()}"
+        },
+        {
+            "name": "BGD4 Relentless Spear",
+            "description": "Blue Dart",
+            "region": "Below-Grade Discotheque Floor 4",
+            "create_event": [
+                {"name": "Relentless Spear", "value": {"Sparklium": 60}, "visible": true,
+                "category": ["Sparklium", "Point of Honor", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "BGD4 Gold Pile",
+            "region": "Below-Grade Discotheque Floor 4",
+            "create_event": [
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                 "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                 "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                 "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "BGD4 Lower Bridge",
+            "region": "Below-Grade Discotheque Floor 4",
+            "create_event": "BGD4 Bridge",
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{LowerBridge()} and ({Pikmin(Pink)} or {Pikmin(Yellow)})"
+        },
+        {
+            "name": "BGD4 Build Sprinkler Valve",
+            "region": "Below-Grade Discotheque Floor 4",
+            "create_event": [
+                {"name": "Built Something"}, {"name": "BGD4 Valve"},
+                {"name": "Red Pikmin Source", "category": ["Pikmins"], "requires": "{FireFloor(True)}"}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{Build()} and {FireFloor(True)}"
+        },
+        {
+            "name": "BGD4 Sphere of Beginnings",
+            "description": "Ball #4",
+            "region": "Below-Grade Discotheque",
+            "create_event": [
+                {"name": "Sphere of Beginnings", "value": {"Sparklium": 110},
+                 "category": ["Sparklium", "Sacred Sphere", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "|BGD4 Valve|"
+        },
+        {
+            "name": "BGD5 Beat Groovy Long Legs",
+            "description": "Boss",
+            "region": "Below-Grade Discotheque Floor 5",
+            "create_event": "BGD5 Boss",
+            "category": [ "Serene Shores Caves" ],
+            "requires": ""
+        },
+        {
+            "name": "BGD5 Amplified Amplifier",
+            "description": "Dropped By Boss",
+            "region": "Below-Grade Discotheque Floor 5",
+            "create_event": [
+                {"name": "Amplified Amplifier", "value": {"Sparklium": 180},
+                 "category": ["Sparklium", "Soulful Musician", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "|BGD5 Boss|"
+        },
+        {
+            "name": "BGD4 Rescue",
+            "create_event": [
+                {"name": "Rescue", "visible": true, "category": ["Castaways", "SS Complete"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
+                {"name": "End Of Cave"}
+            ],
+            "region": "Below-Grade Discotheque Floor 5",
+            "requires": "|BGD5 Boss|",
+            "category": [ "Serene Shores Caves" ]
+        },
+
+        {
+            "name": "EC1 Exit Dirt Wall Demolished",
+            "id": 300,
+            "region": "Engulfed Castle",
+            "create_event": [
+                {"name": "Blue Pikmin Source", "category": ["Pikmins"], "requires": ""}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{DirtWall()}"
+        },
+        {
+            "name": "EC1 Button Dirt Wall Demolished",
+            "region": "Engulfed Castle",
+            "category": [ "Serene Shores Caves" ],
+            "create_event": [
+                {"name": "EC1 Button"}
+            ],
+            "requires": "{DirtWall()}"
+        },
+        {
+            "name": "EC1 Ice Sword",
+            "region": "Engulfed Castle",
+            "create_event": [
+                {"name": "Ice Sword", "value": {"Sparklium": 5}, "visible": true,
+                "category": ["Sparklium", "Sword & Shield", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftEC(1)}"
+        },
+        {
+            "name": "EC1 Juicy Gaggle",
+            "region": "Engulfed Castle",
+            "create_event": [
+                {"name": "Juicy Gaggle", "value": {"Sparklium": 20}, "visible": true,
+                "category": ["Sparklium", "Summer Fruit", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftEC(1)}"
+        },
+        {
+            "name": "EC1 Secured Satchel",
+            "description": "lock",
+            "region": "Engulfed Castle",
+            "create_event": [
+                {"name": "Secured Satchel", "value": {"Sparklium": 150}, "visible": true,
+                "category": ["Sparklium", "Modern Amenities", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "|EC1 Button| and {CanLiftEC(7)}"
+        },
+        {
+            "name": "EC1 Hoop of Passion",
+            "region": "Engulfed Castle",
+            "create_event": [
+                {"name": "Hoop of Passion", "value": {"Sparklium": 130}, "visible": true,
+                "category": ["Sparklium", "Dazzle", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftEC(3)}"
+        },
+        {
+            "name": "EC1 Vanishing Cookie",
+            "region": "Engulfed Castle",
+            "create_event": [
+                {"name": "Vanishing Cookie", "value": {"Sparklium": 50}, "visible": true,
+                "category": ["Sparklium", "Sweet Tooth", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftEC(3)}"
+        },
+        {
+            "name": "EC2 Main Dirt Wall Demolished",
+            "region": "Engulfed Castle Floor 2",
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "EC2 Exit Dirt Wall Demolished",
+            "region": "Engulfed Castle Floor 2",
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "EC2 Rescue",
+            "region": "Engulfed Castle Floor 2",
+            "create_event": [
+                {"name": "Rescue", "visible": true, "category": ["Castaways", "SS Complete"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
+                {"name": "EC2 Rescue"},
+                {"name": "EC2 Button", "requires": "{Skill(Doggy-Paddle, 3)}"}
+            ],
+            "requires": "|EC2 Button| and {CanLiftEC(3, False)}",
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "EC2 Crush Nugget x 2",
+            "description": "Tomato",
+            "region": "Engulfed Castle Floor 2",
+            "create_event": [
+                {"name": "Crush Nugget", "value": {"Sparklium": 20}, "visible": true,
+                "category": ["Sparklium", "Nature's Candy", "SS Complete"]},
+                {"name": "Crush Nugget", "value": {"Sparklium": 20}, "visible": true,
+                "category": ["Sparklium", "Nature's Candy", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftEC(2, True, 1)}"
+        },
+        {
+            "name": "EC2 Daughter of the Earth",
+            "region": "Engulfed Castle Floor 2",
+            "create_event": [
+                {"name": "Daughter of the Earth", "value": {"Sparklium": 110}, "visible": true,
+                "category": ["Sparklium", "Nature's Candy", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "|EC2 Button| and {CanLiftEC(12, True, 1)}"
+        },
+        {
+            "name": "EC3 First Dirt Wall Demolished",
+            "region": "Engulfed Castle Floor 3",
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "EC3 Button Dirt Wall Demolished",
+            "region": "Engulfed Castle Floor 3",
+            "create_event": [
+                {"name": "EC3 Button"}
+            ],
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "EC3 Exit Dirt Wall Demolished",
+            "description": "West",
+            "region": "Engulfed Castle Floor 3",
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "EC3 Scaly Custard",
+            "region": "Engulfed Castle Floor 3",
+            "create_event": [
+                {"name": "Scaly Custard", "value": {"Sparklium": 70}, "visible": true,
+                "category": ["Sparklium", "Nature's Candy", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftEC(10, True, 0)}"
+        },
+        {
+            "name": "EC3 Child of the Earth",
+            "description": "Potato",
+            "region": "Engulfed Castle Floor 3",
+            "create_event": [
+                {"name": "Child of the Earth", "value": {"Sparklium": 60}, "visible": true,
+                "category": ["Sparklium", "Nature's Candy", "SS Complete"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftEC(7, True, 3)}"
+        },
+        {
+            "name": "EC3 Memory Fragment",
+            "description": "Puzzle Piece",
+            "region": "Engulfed Castle Floor 3",
+            "create_event": [
+                {"name": "Memory Fragment", "value": {"Sparklium": 50},
+                "category": ["Sparklium", "Memory Fragment", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "EC4 Turn-of-Events Track",
+            "description": "Rail",
+            "region": "Engulfed Castle Floor 4",
+            "create_event": [
+                {"name": "Turn-of-Events Track", "value": {"Sparklium": 150},
+                "category": ["Sparklium", "Roundabout Express", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{MoldFloor()} and {CanLiftEC(7, True, 3)}"
+        },
+        {
+            "name": "EC4 Build Stairs",
+            "region": "Engulfed Castle Floor 4",
+            "create_event": [{"name": "Built Something"}],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{Build()}"
+        },
+        {
+            "name": "EC4 Difficult-Choice Totem",
+            "description": "Dice",
+            "region": "Engulfed Castle Floor 4",
+            "create_event": [
+                {"name": "Difficult-Choice Totem", "value": {"Sparklium": 20},
+                "category": ["Sparklium", "Hands of Fate", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{MoldFloor()}"
+        },
+        {
+            "name": "EC4 Insect Condo",
+            "description": "Apple",
+            "region": "Engulfed Castle Floor 4",
+            "create_event": [
+                {"name": "Difficult-Choice Totem", "value": {"Sparklium": 90},
+                "category": ["Sparklium", "Winter Reserve", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftEC(12, True, 1)}"
+        },
+        {
+            "name": "EC4 Velvety Dreamdrop",
+            "description": "Fruit",
+            "region": "Engulfed Castle Floor 4",
+            "create_event": [
+                {"name": "Velvety Dreamdrop", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Spring Crop", "BA Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftEC(5, True, 1)}"
+        },
+        {
+            "name": "EC4 East Dirt Wall Demolished",
+            "region": "Engulfed Castle Floor 4",
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "EC5 Crush South Paper Bag",
+            "region": "Engulfed Castle Floor 5",
+            "create_event": [
+                {"name": "EC5 Paper Bag"},
+                {"name": "Purple Pikmin Source", "category": ["Pikmins"], "requires": ""}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CrushBag()} and {CanLift(100, Blue; Glow; Purple, True, 0, True)}"
+        },
+        {
+            "name": "EC5 Defeat the Waterwraith",
+            "description": "Boss",
+            "region": "Engulfed Castle Floor 5",
+            "create_event": "EC5 Boss",
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{Pikmin(Purple)}"
+        },
+        {
+            "name": "EC5 Noble Goo",
+            "description": "Paint",
+            "region": "Secluded Courtyard",
+            "create_event": [
+                {"name": "Noble Goo", "value": {"Sparklium": 80},
+                "category": ["Sparklium", "Soulful Artist", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "|EC5 Paper Bag|"
+        },
+        {
+            "name": "EC5 Glinty Circular Disc",
+            "description": "Dropped by Boss",
+            "region": "Engulfed Castle Floor 5",
+            "create_event": [
+                {"name": "Glinty Circular Disc", "value": {"Sparklium": 80},
+                "category": ["Sparklium", "Newly Nostalgic", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "|EC5 Boss| and {CanLiftEC(5, True, 1, True)}"
+        },
+        {
+            "name": "EC5 Rescue",
+            "create_event": [
+                {"name": "Rescue", "visible": true, "category": ["Castaways", "SS Complete"]},
+                {"name": "EC5 Rescue"},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
+                {"name": "End Of Cave", "requires": "|EC2 Rescue| and |EC5 Rescue|"}
+            ],
+            "region": "Engulfed Castle Floor 5",
+            "requires": "|EC5 Boss|",
+            "category": [ "Serene Shores Caves" ]
+        },
+
+        {
+            "name": "SS1 Frozen Nuggets",
+            "id": 400,
+            "region": "Subzero Sauna",
+            "create_event": [
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "White Pikmin Source", "category": ["Pikmins"], "requires": ""}
+
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{FreezeBlob()}"
+        },
+        {
+            "name": "SS1 Disguised Delicacy",
+            "description": "Kiwi",
+            "region": "Subzero Sauna",
+            "create_event": [
+                {"name": "Disguised Delicacy", "value": {"Sparklium": 40},
+                "category": ["Sparklium", "Autumn Harvest", "BA Complete"], "visible": true},
+                {"name": "Ice Pikmin Source", "category": ["Pikmins"]}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": ""
+        },
+        {
+            "name": "SS1 Poison Nuggets",
+            "region": "Subzero Sauna",
+            "create_event": [
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true},
+                {"name": "5 Nuggets", "value": {"Sparklium": 25},
+                "category": ["Sparklium", "Collection Obsession", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{PoisonMushroom()}"
+        },
+        {
+            "name": "SS1 Ice Gate Destroyed",
+            "region": "Subzero Sauna",
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{IceGate()}"
+        },
+        {
+            "name": "SS2 Push Cardboard Box",
+            "region": "Subzero Sauna Floor 2",
+            "category": [ "Serene Shores Caves" ],
+            "create_event": [
+                {"name": "White Pikmin Source", "category": ["Pikmins"]}
+            ],
+            "requires": "{PushBox()}"
+        },
+        {
+            "name": "SS2 Rescue",
+            "region": "Subzero Sauna Floor 2",
+            "create_event": [
+                {"name": "Rescue", "visible": true, "category": ["Castaways", "SS Complete"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
+                {"name": "SS2 Rescue"}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftInWater(3, False, 2, True)}"
+        },
+        {
+            "name": "SS2 Memory Fragment",
+            "description": "Puzzle Piece",
+            "region": "Subzero Sauna Floor 2",
+            "create_event": [
+                {"name": "Memory Fragment LE", "value": {"Sparklium": 50},
+                "category": ["Sparklium", "Memory Fragment", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftInWater(3, False, 2, True)}"
+        },
+        {
+            "name": "SS2 True Goo",
+            "description": "Paint",
+            "region": "Subzero Sauna Floor 2",
+            "create_event": [
+                {"name": "True Goo", "value": {"Sparklium": 80},
+                "category": ["Sparklium", "Soulful Artist", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "{CanLiftOverWater(5, 3, 2, True)} and {PoisonMushroom()}"
+        },
+        {
+            "name": "SS3 Arctic Cannon Beetle",
+            "description": "Boss",
+            "region": "Subzero Sauna Floor 3",
+            "create_event": [
+                {"name": "SS3 Boss"},
+                {"name": "Ice Pikmin Source", "category": ["Pikmins"]}
+            ],
+            "category": [ "Serene Shores Caves" ]
+        },
+        {
+            "name": "SS3 Contemplation Station",
+            "region": "Subzero Sauna Floor 3",
+            "create_event": [
+                {"name": "Contemplation Station", "value": {"Sparklium": 300},
+                "category": ["Sparklium", "Ancient Secrets", "SS Complete"], "visible": true}
+            ],
+            "category": [ "Serene Shores Caves" ],
+            "requires": "|SS3 Boss| and {CanLiftInCave(50)}"
+        },
+        {
+            "name": "SS3 Rescue",
+            "create_event": [
+                {"name": "Rescue", "visible": true, "category": ["Castaways", "SS Complete"]},
+                {"name": "SS3 Rescue"},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
+                {"name": "End Of Cave", "requires": "|SS2 Rescue| and |SS3 Rescue|"}
+            ],
+            "region": "Subzero Sauna Floor 3",
+            "requires": "|SS3 Boss|",
+            "category": [ "Serene Shores Caves" ]
         }
     ]
 }

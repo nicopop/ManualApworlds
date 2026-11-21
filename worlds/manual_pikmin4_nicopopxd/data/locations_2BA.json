@@ -461,7 +461,7 @@
                 "name": "Material Pile",
                 "value": {"Material": 15}
             }],
-            "requires": ""
+            "requires": "{CrushBag()}"
         },
         {
             "name": "DG3 Lower North Bridge",
@@ -497,7 +497,7 @@
             "name": "DG4 Rescue",
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways", "BA Complete"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "End Of Cave", "requires": ""}
             ],
             "region": "Drafty Gallery Floor 4",
@@ -553,7 +553,7 @@
             "name": "SP1 Rescue",
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways", "BA Complete"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "End Of Cave"}
             ],
             "region": "Sightless Passage North",
@@ -693,7 +693,7 @@
             "region": "Kingdom of Beasts Floor 3",
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways", "BA Complete"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "KoB3 Rescue", "requires": ""}
 
             ],
@@ -820,7 +820,7 @@
             "name": "KoB6 Rescue",
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways", "BA Complete"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "End Of Cave", "requires": "|KoB3 Rescue|"}
             ],
             "region": "Kingdom of Beasts Floor 6",
@@ -901,7 +901,7 @@
             "name": "SC2 Rescue",
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways", "BA Complete"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "SC2 Rescue"}
             ],
             "region": "Secluded Courtyard Floor 2",
@@ -989,7 +989,7 @@
             "name": "SC4 Rescue",
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways", "BA Complete"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "End Of Cave", "requires": "|SC2 Rescue|"}
             ],
             "region": "Secluded Courtyard Floor 4",

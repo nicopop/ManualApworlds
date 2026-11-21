@@ -4,7 +4,7 @@
         {
             "name": "FileMetaData",
             "_comment": "Should be removed by the Data.py hook",
-            "extra_files": ["locations_1SST.json", "locations_2BA.json", "locations_3SS.json", "locations_Night.json", "locations_Olimar.json"],
+            "extra_files": ["locations_1SST.json", "locations_2BA.json", "locations_3SS.json", "locations_4HH.json", "locations_Night.json", "locations_Olimar.json"],
             "offset": 500,
             "disabled": true
         },
@@ -27,9 +27,9 @@
                 {"name": "Purple Onion", "visible": true, "category": ["Pikmins", "Onion"]},
                 {"name": "White Onion", "visible": true, "category": ["Pikmins", "Onion"]},
                 {"name": "Rescue", "visible": true, "category": ["Castaways"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "Rescue", "visible": true, "category": ["Castaways"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "End Of Cave"}
             ],
             "category": ["New Game Plus", "Tutorial"]
@@ -41,7 +41,7 @@
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways"],
                  "enabled_with_location": "RCP Rescue Collin"},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]}
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}
                 ],
             "category": ["Not New Game Plus", "Tutorial"]
         },
@@ -51,7 +51,7 @@
             "create_event": [
                 {"name": "Rescue", "visible": true, "category": ["Castaways"],
                  "enabled_with_location": "RCP Rescue Shepherd"},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]},
                 {"name": "End Of Cave"}
             ],
             "category": ["Not New Game Plus", "Tutorial"]
@@ -98,35 +98,35 @@
             "name": "Appraisal Frenzy 1",
             "region": "Missions",
             "create_event": [{"name": "Material Reward 50","value": {"Material": 50}, "category": []}],
-            "requires": "{Castaway(Schnauz)} and ({HasFromCategoryUnique(Sparklium, 50)} or |NGP|)",
+            "requires": "{Castaway(Schnauz)} and ({HasTreasureUnique(50)} or |NGP|)",
             "category": ["Side Missions"]
         },
         {
             "name": "Appraisal Frenzy 2",
             "region": "Missions",
             "create_event": [{"name": "Material Reward 50","value": {"Material": 50}, "category": []}],
-            "requires": "{Castaway(Schnauz)} and ({HasFromCategoryUnique(Sparklium, 100)} or |NGP|)",
+            "requires": "{Castaway(Schnauz)} and ({HasTreasureUnique(100)} or |NGP|)",
             "category": ["Side Missions", "Disabled"]
         },
         {
             "name": "Appraisal Frenzy 3",
             "region": "Missions",
             "create_event": [{"name": "Material Reward 50","value": {"Material": 50}, "category": []}],
-            "requires": "{Castaway(Schnauz)} and ({HasFromCategoryUnique(Sparklium, 150)} or |NGP|)",
+            "requires": "{Castaway(Schnauz)} and ({HasTreasureUnique(150)} or |NGP|)",
             "category": ["Side Missions", "Disabled"]
         },
         {
             "name": "Appraisal Frenzy 4",
             "region": "Missions",
             "create_event": [{"name": "Material Reward 50","value": {"Material": 50}, "category": []}],
-            "requires": "{Castaway(Schnauz)} and ({HasFromCategoryUnique(Sparklium, 200)} or |NGP|)",
+            "requires": "{Castaway(Schnauz)} and ({HasTreasureUnique(200)} or |NGP|)",
             "category": ["Side Missions", "Disabled"]
         },
         {
             "name": "Appraisal Frenzy 5",
             "region": "Missions",
             "create_event": [{"name": "Material Reward 50","value": {"Material": 50}, "category": []}],
-            "requires": "{Castaway(Schnauz)} and ({HasFromCategoryUnique(Sparklium, 239)} or |NGP|)",
+            "requires": "{Castaway(Schnauz)} and ({HasTreasureUnique(239)} or |NGP|)",
             "category": ["Side Missions", "Disabled"]
         },
 
@@ -384,20 +384,20 @@
             "name": "Music of a Past Culture 1",
             "region": "Missions",
             "create_event": [{"name": "Material Reward 20","value": {"Material": 20}, "category": []}],
-            "requires": "{Castaway(Frisé)} and {OptOne(|@Soulful Musician:4|)}",
+            "requires": "{Castaway(Frisé)} and ({OptOne(|@Soulful Musician:4|)} or |NGP|)",
             "category": ["Side Missions"]
         },
         {
             "name": "Music of a Past Culture 2",
             "region": "Missions",
             "create_event": [{"name": "Material Reward 20","value": {"Material": 20}, "category": []}],
-            "requires": "{Castaway(Frisé)} and {OptOne(|@Soulful Musician:8|)}",
+            "requires": "{Castaway(Frisé)} and ({OptOne(|@Soulful Musician:8|)} or |NGP|)",
             "category": ["Side Missions"]
         },
         {
             "name": "Music of a Past Culture 3",
             "region": "Missions",
-            "requires": "{Castaway(Frisé)} and {OptOne(|@Soulful Musician:13|)}",
+            "requires": "{Castaway(Frisé)} and ({OptOne(|@Soulful Musician:13|)} or |NGP|)",
             "category": ["Side Missions"]
         },
 
@@ -626,7 +626,7 @@
             "name": "Complete Rubber Cutie Category",
             "id": 100,
             "region": "Sparklium",
-            "requires": "(|@Rubber Cutie:ALL|)",
+            "requires": "{CompleteTreasureCategory(Rubber Cutie)}",
             "create_event": [
                 {"name": "Completed Rubber Cutie", "value": {"Sparklium": 75}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -635,7 +635,7 @@
         {
             "name": "Complete Sweet Tooth Category",
             "region": "Sparklium",
-            "requires": "(|@Sweet Tooth:ALL|)",
+            "requires": "{CompleteTreasureCategory(Sweet Tooth)}",
             "create_event": [
                 {"name": "Completed Sweet Tooth", "value": {"Sparklium": 231}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -644,7 +644,7 @@
         {
             "name": "Complete Dazzle Category",
             "region": "Sparklium",
-            "requires": "(|@Dazzle:ALL|)",
+            "requires": "{CompleteTreasureCategory(Dazzle)}",
             "create_event": [
                 {"name": "Completed Dazzle", "value": {"Sparklium": 558}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -653,7 +653,7 @@
         {
             "name": "Complete Recreation Recollection Category",
             "region": "Sparklium",
-            "requires": "(|@Recreation Recollection:ALL|)",
+            "requires": "{CompleteTreasureCategory(Recreation Recollection)}",
             "create_event": [
                 {"name": "Completed Recreation Recollection", "value": {"Sparklium": 132}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -662,7 +662,7 @@
         {
             "name": "Complete Gimme Gimme Category",
             "region": "Sparklium",
-            "requires": "(|@Gimme Gimme:ALL|)",
+            "requires": "{CompleteTreasureCategory(Gimme Gimme)}",
             "create_event": [
                 {"name": "Completed Gimme Gimme", "value": {"Sparklium": 124}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -671,7 +671,7 @@
         {
             "name": "Complete Modern Amenities Category",
             "region": "Sparklium",
-            "requires": "(|@Modern Amenities:ALL|)",
+            "requires": "{CompleteTreasureCategory(Modern Amenities)}",
             "create_event": [
                 {"name": "Completed Modern Amenities", "value": {"Sparklium": 87}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -680,7 +680,7 @@
         {
             "name": "Complete Memory Fragment Category",
             "region": "Sparklium",
-            "requires": "(|@Memory Fragment:ALL|)",
+            "requires": "{CompleteTreasureCategory(Memory Fragment)}",
             "create_event": [
                 {"name": "Completed Memory Fragment", "value": {"Sparklium": 180}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -689,7 +689,7 @@
         {
             "name": "Complete Extravagant Breakfast Category",
             "region": "Sparklium",
-            "requires": "(|@Extravagant Breakfast:ALL|)",
+            "requires": "{CompleteTreasureCategory(Extravagant Breakfast)}",
             "create_event": [
                 {"name": "Completed Extravagant Breakfast", "value": {"Sparklium": 153}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -698,7 +698,7 @@
         {
             "name": "Complete Sacred Sphere Category",
             "region": "Sparklium",
-            "requires": "(|@Sacred Sphere:ALL|)",
+            "requires": "{CompleteTreasureCategory(Sacred Sphere)}",
             "create_event": [
                 {"name": "Completed Sacred Sphere", "value": {"Sparklium": 330}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -707,7 +707,7 @@
         {
             "name": "Complete Spring Crop Category",
             "region": "Sparklium",
-            "requires": "(|@Spring Crop:ALL|)",
+            "requires": "{CompleteTreasureCategory(Spring Crop)}",
             "create_event": [
                 {"name": "Completed Spring Crop", "value": {"Sparklium": 141}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -716,7 +716,7 @@
         {
             "name": "Complete Summer Fruit Category",
             "region": "Sparklium",
-            "requires": "(|@Summer Fruit:ALL|)",
+            "requires": "{CompleteTreasureCategory(Summer Fruit)}",
             "create_event": [
                 {"name": "Completed Summer Fruit", "value": {"Sparklium": 174}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -725,7 +725,7 @@
         {
             "name": "Complete Autumn Harvest Category",
             "region": "Sparklium",
-            "requires": "(|@Autumn Harvest:ALL|)",
+            "requires": "{CompleteTreasureCategory(Autumn Harvest)}",
             "create_event": [
                 {"name": "Completed Autumn Harvest", "value": {"Sparklium": 138}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -734,7 +734,7 @@
         {
             "name": "Complete Winter Reserve Category",
             "region": "Sparklium",
-            "requires": "(|@Winter Reserve:ALL|)",
+            "requires": "{CompleteTreasureCategory(Winter Reserve)}",
             "create_event": [
                 {"name": "Completed Winter Reserve", "value": {"Sparklium": 123}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -743,7 +743,7 @@
         {
             "name": "Complete Tropical Pickings Category",
             "region": "Sparklium",
-            "requires": "(|@Tropical Pickings:ALL|)",
+            "requires": "{CompleteTreasureCategory(Tropical Pickings)}",
             "create_event": [
                 {"name": "Completed Tropical Pickings", "value": {"Sparklium": 186}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -752,7 +752,7 @@
         {
             "name": "Complete Bedtime Category",
             "region": "Sparklium",
-            "requires": "(|@Bedtime:ALL|)",
+            "requires": "{CompleteTreasureCategory(Bedtime)}",
             "create_event": [
                 {"name": "Completed Bedtime", "value": {"Sparklium": 144}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -761,7 +761,7 @@
         {
             "name": "Complete Three Generations Category",
             "region": "Sparklium",
-            "requires": "(|@Three Generations:ALL|)",
+            "requires": "{CompleteTreasureCategory(Three Generations)}",
             "create_event": [
                 {"name": "Completed Three Generations", "value": {"Sparklium": 168}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -770,7 +770,7 @@
         {
             "name": "Complete Gourmet Category",
             "region": "Sparklium",
-            "requires": "(|@Gourmet:ALL|)",
+            "requires": "{CompleteTreasureCategory(Gourmet)}",
             "create_event": [
                 {"name": "Completed Gourmet", "value": {"Sparklium": 291}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -779,7 +779,7 @@
         {
             "name": "Complete Soulful Musician Category",
             "region": "Sparklium",
-            "requires": "(|@Soulful Musician:ALL|)",
+            "requires": "{CompleteTreasureCategory(Soulful Musician)}",
             "create_event": [
                 {"name": "Completed Soulful Musician", "value": {"Sparklium": 558}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -788,7 +788,7 @@
         {
             "name": "Complete Great Adventure Category",
             "region": "Sparklium",
-            "requires": "(|@Great Adventure:ALL|)",
+            "requires": "{CompleteTreasureCategory(Great Adventure)}",
             "create_event": [
                 {"name": "Completed Great Adventure", "value": {"Sparklium": 189}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -797,7 +797,7 @@
         {
             "name": "Complete Roundabout Express Category",
             "region": "Sparklium",
-            "requires": "(|@Roundabout Express:ALL|)",
+            "requires": "{CompleteTreasureCategory(Roundabout Express)}",
             "create_event": [
                 {"name": "Completed Roundabout Express", "value": {"Sparklium": 300}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -806,7 +806,7 @@
         {
             "name": "Complete Oral Arguments Category",
             "region": "Sparklium",
-            "requires": "(|@Oral Arguments:ALL|)",
+            "requires": "{CompleteTreasureCategory(Oral Arguments)}",
             "create_event": [
                 {"name": "Completed Oral Arguments", "value": {"Sparklium": 354}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -815,7 +815,7 @@
         {
             "name": "Complete Assembled Courage Category",
             "region": "Sparklium",
-            "requires": "(|@Assembled Courage:ALL|)",
+            "requires": "{CompleteTreasureCategory(Assembled Courage)}",
             "create_event": [
                 {"name": "Completed Assembled Courage", "value": {"Sparklium": 135}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -824,7 +824,7 @@
         {
             "name": "Complete Soulful Artist Category",
             "region": "Sparklium",
-            "requires": "(|@Soulful Artist:ALL|)",
+            "requires": "{CompleteTreasureCategory(Soulful Artist)}",
             "create_event": [
                 {"name": "Completed Soulful Artist", "value": {"Sparklium": 216}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -833,7 +833,7 @@
         {
             "name": "Complete Ancient Secrets Category",
             "region": "Sparklium",
-            "requires": "(|@Ancient Secrets:ALL|)",
+            "requires": "{CompleteTreasureCategory(Ancient Secrets)}",
             "create_event": [
                 {"name": "Completed Ancient Secrets", "value": {"Sparklium": 735}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -842,7 +842,7 @@
         {
             "name": "Complete Gifts from the Sages Category",
             "region": "Sparklium",
-            "requires": "(|@Gifts from the Sages:ALL|)",
+            "requires": "{CompleteTreasureCategory(Gifts from the Sages)}",
             "create_event": [
                 {"name": "Completed Gifts from the Sages", "value": {"Sparklium": 183}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -851,7 +851,7 @@
         {
             "name": "Complete Paleontology Category",
             "region": "Sparklium",
-            "requires": "(|@Paleontology:ALL|)",
+            "requires": "{CompleteTreasureCategory(Paleontology)}",
             "create_event": [
                 {"name": "Completed Paleontology", "value": {"Sparklium": 234}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -860,7 +860,7 @@
         {
             "name": "Complete Point of Honor Category",
             "region": "Sparklium",
-            "requires": "(|@Point of Honor:ALL|)",
+            "requires": "{CompleteTreasureCategory(Point of Honor)}",
             "create_event": [
                 {"name": "Completed Point of Honor", "value": {"Sparklium": 78}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -869,7 +869,7 @@
         {
             "name": "Complete Newly Nostalgic Category",
             "region": "Sparklium",
-            "requires": "(|@Newly Nostalgic:ALL|)",
+            "requires": "{CompleteTreasureCategory(Newly Nostalgic)}",
             "create_event": [
                 {"name": "Completed Newly Nostalgic", "value": {"Sparklium": 438}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -878,7 +878,7 @@
         {
             "name": "Complete Ultra-Hyper-Technology Category",
             "region": "Sparklium",
-            "requires": "(|@Ultra-Hyper-Technology:ALL|)",
+            "requires": "{CompleteTreasureCategory(Ultra-Hyper-Technology)}",
             "create_event": [
                 {"name": "Completed Ultra-Hyper-Technology", "value": {"Sparklium": 192}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -887,7 +887,7 @@
         {
             "name": "Complete Nature's Candy Category",
             "region": "Sparklium",
-            "requires": "(|@Nature's Candy:ALL|)",
+            "requires": "{CompleteTreasureCategory(Nature's Candy)}",
             "create_event": [
                 {"name": "Completed Nature's Candy", "value": {"Sparklium": 216}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -896,7 +896,7 @@
         {
             "name": "Complete Sword & Shield Category",
             "region": "Sparklium",
-            "requires": "(|@Sword & Shield:ALL|)",
+            "requires": "{CompleteTreasureCategory(Sword & Shield)}",
             "create_event": [
                 {"name": "Completed Sword & Shield", "value": {"Sparklium": 67}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -905,7 +905,7 @@
         {
             "name": "Complete Toys of Giants Category",
             "region": "Sparklium",
-            "requires": "(|@Toys of Giants:ALL|)",
+            "requires": "{CompleteTreasureCategory(Toys of Giants)}",
             "create_event": [
                 {"name": "Completed Toys of Giants", "value": {"Sparklium": 327}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -914,7 +914,7 @@
         {
             "name": "Complete Collection Obsession Category",
             "region": "Sparklium",
-            "requires": "(|@Collection Obsession:ALL|)",
+            "requires": "{CompleteTreasureCategory(Collection Obsession)}",
             "create_event": [
                 {"name": "Completed Collection Obsession", "value": {"Sparklium": 48}, "visible": true, "category": ["Sparklium"]}
             ],
@@ -923,7 +923,7 @@
         {
             "name": "Complete Hands of Fate Category",
             "region": "Sparklium",
-            "requires": "(|@Hands of Fate:ALL|)",
+            "requires": "{CompleteTreasureCategory(Hands of Fate)}",
             "create_event": [
                 {"name": "Completed Hands of Fate", "value": {"Sparklium": 96}, "visible": true, "category": ["Sparklium"]}
             ],

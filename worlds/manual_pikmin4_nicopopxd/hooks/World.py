@@ -101,7 +101,7 @@ def before_generate_early(world: "ManualWorld", multiworld: MultiWorld, player: 
     ngp = bool(getattr(world.options, "New_Game_Plus", NewGamePlus(NewGamePlus.default)))
     glow = bool(getattr(world.options, "Glow_Pikmin_In_Caves", GlowPikminUsable(GlowPikminUsable.default)))
     melee = bool(getattr(world.options, "Melee_Logic", CanRequireMelee(CanRequireMelee.default)))
-    cave =getattr(world.options, "Cave_Keys", CaveKeyLogic(CaveKeyLogic.default))
+    cave = cast(CaveKeyLogic, getattr(world.options, "Cave_Keys", CaveKeyLogic(CaveKeyLogic.default)))
     # evil_type = cast(EvilBiomeType, world.options.evil_biome) # type: ignore
     # biome_seed = cast(BiomeRdmSeed, world.options.biome_seed) # type: ignore
 

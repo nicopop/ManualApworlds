@@ -1,0 +1,62 @@
+{
+    "$schema": "Schema/Manual.locations.schema.json",
+    "Templates": [
+        {
+            "name": "Flarlic",
+            "region": "region",
+            "create_event":
+            [{"name": "Flarlic", "value": {"max_pikmin": 10},
+            "category": ["Pikmins", "HH Complete"], "visible": true}],
+            "category": [ "Hero's Hideaway" ]
+        },
+        {
+            "name": "Treasure",
+            "create_event": [
+                {"name": "Treasure", "value": {"Sparklium": 0}, "visible": true,
+                "category": ["Sparklium", "Serie", "HH Complete"]}
+            ],
+            "category": [ "Hero's Hideaway" ]
+        },
+        {
+            "name": "X Rescue",
+            "create_event": [
+                {"name": "Rescue", "visible": true, "category": ["Castaways", "HH Complete"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
+            "category": [ "Hero's Hideaway" ]
+        },
+
+        {
+            "name": "Beat Battle",
+            "create_event": [
+                {"name": "Battle Leafling", "visible": true, "category": ["Leafling", "HH Complete"]}
+            ]
+        },
+        {
+            "name": "Beat Dandori",
+            "create_event": [
+                {"name": "Dandori Leafling", "visible": true, "category": ["Leafling", "HH Complete"]},
+                {"name": "Material Reward 30","value": {"Material": 30}}
+            ]
+        }
+    ],
+    "data": [
+        {
+            "name": "HH Build Bridge",
+            "_comment": "TMP",
+            "region": "Hero's Hideaway",
+            "create_event": [
+                {"name": "Built Something"}
+            ],
+            "category": [ "Hero's Hideaway" ],
+            "requires": "{Build()}"
+        },
+        {
+            "name": "HH Battle Olimar",
+            "region": "Hero's Hideaway",
+            "_comment": "Leaving this with no requirement for now so Gen works",
+            "create_event": [
+                {"name": "Battle Leafling", "visible": true, "category": ["Leafling", "X Complete"]}
+            ]
+        }
+    ]
+}

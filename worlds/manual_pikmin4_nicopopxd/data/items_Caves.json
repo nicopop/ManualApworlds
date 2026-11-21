@@ -69,6 +69,34 @@
             "progression": true,
             "description": "Unlock A Floor/4",
             "category": ["Cavern Keys"]
+        },
+        {
+            "name": "Seafloor Resort Key",
+            "count": 4,
+            "progression": true,
+            "description": "Unlock A Floor/2",
+            "category": ["Cavern Keys"]
+        },
+        {
+            "name": "Below-Grade Discotheque Key",
+            "count": 4,
+            "progression": true,
+            "description": "Unlock A Floor/4",
+            "category": ["Cavern Keys"]
+        },
+        {
+            "name": "Engulfed Castle Key",
+            "count": 5,
+            "progression": true,
+            "description": "Unlock A Floor/5",
+            "category": ["Cavern Keys"]
+        },
+        {
+            "name": "Subzero Sauna Key",
+            "count": 3,
+            "progression": true,
+            "description": "Unlock A Floor/3",
+            "category": ["Cavern Keys"]
         }
     ]
 }

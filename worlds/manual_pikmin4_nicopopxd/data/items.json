@@ -15,6 +15,18 @@
             "count": 21,
             "category": ["GlowSap", "ALL", "BaseGame"]
         },
+        {
+            "name": "Region Key",
+            "progression": true,
+            "count": 6,
+            "category": ["RegionKeys", "ALL", "BaseGame"]
+        },
+        {
+            "name": "ST Region Key",
+            "progression": true,
+            "count": 3,
+            "category": ["STRegionKeys", "ALL", "BaseGame"]
+        },
 
         {
             "name": "Bomb Rocks",

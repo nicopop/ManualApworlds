@@ -16,6 +16,9 @@
     "GlowSap": {
         "hidden": true
     },
+    "BaseGame": {
+        "hidden": true
+    },
     "New Game Plus": {
         "hidden": true,
         "yaml_option": ["New Game Plus"]

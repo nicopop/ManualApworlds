@@ -262,12 +262,23 @@ class NewGamePlus(DefaultOnToggleIsRandom):
 
 class GlowPikminUsable(ToggleIsRandom):
     """Can Glow pikmin be required to be used in caves"""
+
+class GlowSapLogic(ChoiceIsRandom):
+    """Are Glow Sap items Randomized or do you just require getting them in Game"""
+    option_none = 0,
+    option_all = 1
+    option_locations_only = 2
+    """Disable Items but keep the locations in logic"""
+    # option_items_only = 3
+    # """Disable Locations but keep items in pool"""
+    default = 2
 class CanRequireMelee(ChoiceIsRandom):
     """Can You be required to use your fist to break objects"""
     option_never = 0
     option_always = 1
     option_with_upgrade = 2
-    default = ToggleIsRandom.option_randomized
+    default = option_with_upgrade
+    # default = ToggleIsRandom.option_randomized
 
 class CaveKeyLogic(ChoiceIsRandom):
     """What level of key logic requirement do you want for caves"""
@@ -282,7 +293,7 @@ def before_options_defined(options: dict[str, Type[Option[Any]]]) -> dict[str, T
     options["Cave_Keys"] = CaveKeyLogic
     options["Melee_Logic"] = CanRequireMelee
     options["Glow_Pikmin_In_Caves"] = GlowPikminUsable
-
+    options["Glow_Sap_Items"] = GlowSapLogic
 
     # options["remove_items"] = RemoveItems
     # options["remove_locations"] = RemoveLocation

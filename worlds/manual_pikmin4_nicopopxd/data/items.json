@@ -10,6 +10,38 @@
         },
 
         {
+            "name": "Glow Sap",
+            "progression": true,
+            "count": 21,
+            "category": ["GlowSap", "ALL", "BaseGame"]
+        },
+
+        {
+            "name": "Bomb Rocks",
+            "progression": true,
+            "category": ["Rescue Gear", "ALL"]
+        },
+        {
+            "name": "Ice Blasts",
+            "progression": true,
+            "category": ["Rescue Gear", "ALL"]
+        },
+        {
+            "name": "Mines",
+            "progression": true,
+            "category": ["Rescue Gear", "ALL"]
+        },
+        {
+            "name": "Trackonators",
+            "progression": true,
+            "category": ["Rescue Gear", "ALL"]
+        },
+        {
+            "name": "Boost Potion",
+            "progression": true,
+            "category": ["Rescue Gear", "ALL"]
+        },
+        {
             "name": "Charging Horn",
             "id": 50,
             "useful": true,
@@ -186,27 +218,6 @@
             "count": 3,
             "progression": true,
             "category": ["Pup Skills", "All"]
-        },
-
-        {
-            "name": "Bomb Rocks",
-            "progression": true
-        },
-        {
-            "name": "Ice Blasts",
-            "progression": true
-        },
-        {
-            "name": "Mines",
-            "progression": true
-        },
-        {
-            "name": "Trackonators",
-            "progression": true
-        },
-        {
-            "name": "Boost Potion",
-            "progression": true
         },
 
         {

@@ -2,156 +2,319 @@
     "$schema": "Schema/Manual.locations.schema.json",
     "data": [
         {
-            "name": "Cure Battle Leafling SST",
-            "region": "SST Night Expeditions",
+            "name": "SST NE Ancient Arches",
+            "region": "SST NE Ancient Arches",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Sun-Speckled Terrace"]
+        },
+        {
+            "name": "SST NE Rugged Scaffold",
+            "region": "SST NE Rugged Scaffold",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Sun-Speckled Terrace"]
+        },
+        {
+            "name": "SST NE Meandering Slope",
+            "region": "SST NE Meandering Slope",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Sun-Speckled Terrace"]
+        },
+        {
+            "name": "BA NE Fragrant Ravine",
+            "region": "BA NE Fragrant Ravine",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Blossoming Arcadia"]
+        },
+        {
+            "name": "BA NE Sunwashed Plateau",
+            "region": "BA NE Sunwashed Plateau",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Blossoming Arcadia"]
+        },
+        {
+            "name": "BA NE Misshapen Pond A",
+            "region": "BA NE Misshapen Pond",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Blossoming Arcadia"]
+        },
+        {
+            "name": "BA NE Misshapen Pond B",
+            "region": "BA NE Misshapen Pond",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Blossoming Arcadia"]
+        },
+        {
+            "name": "SS NE Blossoming Dunes",
+            "region": "SS NE Blossoming Dunes",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Serene Shores"]
+        },
+        {
+            "name": "SS NE Water's Edge A",
+            "region": "SS NE Water's Edge",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Serene Shores"]
+        },
+        {
+            "name": "SS NE Water's Edge B",
+            "region": "SS NE Water's Edge",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Serene Shores"]
+        },
+        {
+            "name": "SS NE The Sand Keep",
+            "region": "SS NE The Sand Keep",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Serene Shores"]
+        },
+        {
+            "name": "HH NE Stargazer's Spot A",
+            "region": "HH NE Stargazer's Spot",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Hero's Hideaway"]
+        },
+        {
+            "name": "HH NE Stargazer's Spot B",
+            "region": "HH NE Stargazer's Spot",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Hero's Hideaway"]
+        },
+        {
+            "name": "HH NE Feasting Center",
+            "region": "HH NE Feasting Center",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Hero's Hideaway"]
+        },
+        {
+            "name": "HH NE Foot of the Stairs",
+            "region": "HH NE Foot of the Stairs",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Hero's Hideaway"]
+        },
+        {
+            "name": "GH NE Line of Logs A",
+            "region": "GH NE Line of Logs",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Giant's Hearth"]
+        },
+        {
+            "name": "GH NE Line of Logs B",
+            "region": "GH NE Line of Logs",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Giant's Hearth"]
+        },
+        {
+            "name": "GH NE Abandoned Throne",
+            "region": "GH NE Abandoned Throne",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Giant's Hearth"]
+        },
+        {
+            "name": "PT NE The Sylvan Gate",
+            "region": "PT NE The Sylvan Gate",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Primordial Thicket"]
+        },
+        {
+            "name": "PT NE Autumnal Gully A",
+            "region": "PT NE Autumnal Gully",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Primordial Thicket"]
+        },
+        {
+            "name": "PT NE Autumnal Gully B",
+            "region": "PT NE Autumnal Gully",
+            "create_event": [{"name": "Glow Sap IG", "category": []}],
+            "category": ["GlowSap", "Night Expeditions", "Primordial Thicket"]
+        },
+        {
+            "name": "Cure Battle Leafling 1",
+            "region": "Night Expeditions",
             "create_event": [
                 {"name": "Battle Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Battle Leafling:1|",
-            "category": ["Night Expeditions", "Sun-Speckled Terrace"]
+            "requires": "{Cure(1, True)}",
+            "category": ["Night Expeditions"]
         },
         {
-            "name": "Cure Battle Leafling BA",
-            "region": "BA Night Expeditions",
+            "name": "Cure Battle Leafling 2",
+            "region": "Night Expeditions",
             "create_event": [
                 {"name": "Battle Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Battle Leafling:2|",
-            "category": ["Night Expeditions", "Blossoming Arcadia"]
+            "requires": "{Cure(2, True)}",
+            "category": ["Night Expeditions"]
         },
         {
-            "name": "Cure Battle Leafling SS",
-            "region": "SS Night Expeditions",
+            "name": "Cure Battle Leafling 3",
+            "region": "Night Expeditions",
             "create_event": [
                 {"name": "Battle Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Battle Leafling:3|",
-            "category": ["Night Expeditions", "Serene Shores"]
+            "requires": "{Cure(3, True)}",
+            "category": ["Night Expeditions"]
         },
         {
-            "name": "Cure Battle Leafling HH",
-            "region": "HH Night Expeditions",
+            "name": "Cure Battle Leafling 4",
+            "region": "Night Expeditions",
             "create_event": [
                 {"name": "Battle Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Battle Leafling:4|",
-            "category": ["Night Expeditions", "Hero's Hideaway"]
+            "requires": "{Cure(4, True)}",
+            "category": ["Night Expeditions"]
         },
         {
-            "name": "Cure Dandori Leafling SST Night 2",
-            "sort-key": "Cure Dandori Leafling 1",
-            "region": "SST Night Expeditions",
+            "name": "Cure Dandori Leafling 1",
+            "region": "Night Expeditions",
             "create_event": [
                 {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:1|",
-            "category": ["Night Expeditions", "Sun-Speckled Terrace"]
+            "requires": "{Cure(1)}",
+            "category": ["Night Expeditions"]
         },
         {
-            "name": "Cure Dandori Leafling SST Night 3",
-            "sort-key": "Cure Dandori Leafling 2",
-            "region": "SST Night Expeditions",
-            "create_event": [
-                {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:2| and ({Night(2)} or |[UT OOL]|)",
-            "category": ["Night Expeditions", "Sun-Speckled Terrace"]
-        },
-        {
-            "name": "Cure Dandori Leafling BA Night 2",
-            "sort-key": "Cure Dandori Leafling 3",
+            "name": "Cure Dandori Leafling 2",
             "region": "BA Night Expeditions",
             "create_event": [
                 {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:3|",
-            "category": ["Night Expeditions", "Blossoming Arcadia"]
+            "requires": "{Cure(2)}",
+            "category": ["Night Expeditions"]
         },
         {
-            "name": "Cure Dandori Leafling BA Night 3 A",
-            "sort-key": "Cure Dandori Leafling 4",
+            "name": "Cure Dandori Leafling 3",
             "region": "BA Night Expeditions",
             "create_event": [
                 {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:4| and ({Night(2)} or |[UT OOL]|)",
-            "category": ["Night Expeditions", "Blossoming Arcadia"]
+            "requires": "{Cure(3)}",
+            "category": ["Night Expeditions"]
         },
         {
-            "name": "Cure Dandori Leafling BA Night 3 B",
-            "sort-key": "Cure Dandori Leafling 5",
-            "region": "BA Night Expeditions",
-            "create_event": [
-                {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
-                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:5| and ({Night(2)} or |[UT OOL]|)",
-            "category": ["Night Expeditions", "Blossoming Arcadia"]
-        },
-        {
-            "name": "Cure Dandori Leafling SS Night 2 A",
-            "sort-key": "Cure Dandori Leafling 6",
+            "name": "Cure Dandori Leafling 4",
             "region": "SS Night Expeditions",
             "create_event": [
                 {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:6| and ({Night(2)} or |[UT OOL]|)",
-            "category": ["Night Expeditions", "Blossoming Arcadia"]
+            "requires": "{Cure(4)}",
+            "category": ["Night Expeditions"]
         },
         {
-            "name": "Cure Dandori Leafling SS Night 2 B",
-            "sort-key": "Cure Dandori Leafling 7",
-            "region": "SS Night Expeditions",
+            "name": "Cure Dandori Leafling 5",
+            "region": "Night Expeditions",
             "create_event": [
                 {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:7| and ({Night(2)} or |[UT OOL]|)",
-            "category": ["Night Expeditions", "Serene Shores"]
+            "requires": "{Cure(5)}",
+            "category": ["Night Expeditions"]
         },
         {
-            "name": "Cure Dandori Leafling SS Night 3",
-            "sort-key": "Cure Dandori Leafling 8",
-            "region": "SS Night Expeditions",
+            "name": "Cure Dandori Leafling 6",
+            "region": "Night Expeditions",
             "create_event": [
                 {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:8| and ({Night(3)} or |[UT OOL]|)",
-            "category": ["Night Expeditions", "Serene Shores"]
+            "requires": "{Cure(6)}",
+            "category": ["Night Expeditions"]
+        },
+        {
+            "name": "Cure Dandori Leafling 7",
+            "region": "Night Expeditions",
+            "create_event": [
+                {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
+            "requires": "{Cure(7)}",
+            "category": ["Night Expeditions"]
+        },
+        {
+            "name": "Cure Dandori Leafling 8",
+            "region": "Night Expeditions",
+            "create_event": [
+                {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
+            "requires": "{Cure(8)}",
+            "category": ["Night Expeditions"]
         },
         {
             "name": "Cure Dandori Leafling 9",
-            "region": "HH Night Expeditions",
+            "region": "Night Expeditions",
             "create_event": [
                 {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:9| and ({Night(3)} or |[UT OOL]|)",
-            "category": ["Night Expeditions", "Serene Shores"]
+            "requires": "{Cure(9)}",
+            "category": ["Night Expeditions"]
         },
         {
             "name": "Cure Dandori Leafling 10",
-            "region": "HH Night Expeditions",
+            "region": "Night Expeditions",
             "create_event": [
                 {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:10| and ({Night(3)} or |[UT OOL]|)",
-            "category": ["Night Expeditions", "Serene Shores"]
+            "requires": "{Cure(10)}",
+            "category": ["Night Expeditions"]
         },
         {
             "name": "Cure Dandori Leafling 11",
-            "region": "HH Night Expeditions",
+            "region": "Night Expeditions",
             "create_event": [
                 {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:11| and ({Night(2)} or |[UT OOL]|)",
-            "category": ["Night Expeditions", "Blossoming Arcadia"]
+            "requires": "{Cure(11)}",
+            "category": ["Night Expeditions"]
         },
         {
             "name": "Cure Dandori Leafling 12",
-            "region": "HH Night Expeditions",
+            "region": "Night Expeditions",
             "create_event": [
                 {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
                 {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
-            "requires": "|Leafling:12| and ({Night(2)} or |[UT OOL]|)",
-            "category": ["Night Expeditions", "Blossoming Arcadia"]
+            "requires": "{Cure(12)}",
+            "category": ["Night Expeditions"]
+        },
+        {
+            "name": "Cure Dandori Leafling 13",
+            "region": "Night Expeditions",
+            "create_event": [
+                {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
+            "requires": "{Cure(13)}",
+            "category": ["Night Expeditions"]
+        },
+        {
+            "name": "Cure Dandori Leafling 14",
+            "region": "Night Expeditions",
+            "create_event": [
+                {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
+            "requires": "{Cure(14)}",
+            "category": ["Night Expeditions"]
+        },
+        {
+            "name": "Cure Dandori Leafling 15",
+            "region": "Night Expeditions",
+            "create_event": [
+                {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
+            "requires": "{Cure(15)}",
+            "category": ["Night Expeditions"]
+        },
+        {
+            "name": "Cure Dandori Leafling 16",
+            "region": "Night Expeditions",
+            "create_event": [
+                {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
+            "requires": "{Cure(16)}",
+            "category": ["Night Expeditions"]
+        },
+        {
+            "name": "Cure Dandori Leafling 17",
+            "region": "Night Expeditions",
+            "create_event": [
+                {"name": "Leafling Cured", "visible": true, "category": ["Castaways", "Cured"]},
+                {"name": "Pup Drive", "visible": true, "category": ["Pup Skills", "Not New Game Plus"]}],
+            "requires": "{Cure(17)}",
+            "category": ["Night Expeditions"]
         }
     ]
 }

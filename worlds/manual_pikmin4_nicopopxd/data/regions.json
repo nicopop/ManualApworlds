@@ -3,13 +3,16 @@
     "Tutorial": {"starting": true},
     "Rescue Command Post": {
         "starting": true,
-        "connects_to": ["Events", "Missions", "Sparklium", "Castaways", "Sun-Speckled Terrace", "Blossoming Arcadia",
+        "connects_to": ["Events", "Missions", "Sparklium", "Castaways", "Night Expeditions", "Sun-Speckled Terrace", "Blossoming Arcadia",
          "Serene Shores", "Hero's Hideaway", "Giant's Hearth", "Primordial Thicket", "Shipwreck Tale"]
     },
     "Events": {},
     "Missions":{},
     "Sparklium": {},
     "Castaways": {},
+    "Night Expeditions": {
+        "requires": "{Night(0)}"
+    },
     "Sun-Speckled Terrace":
     {
         "connects_to": ["Last-Frost Cavern", "Industrial Maze", "Hectic Hollows", "Crackling Cauldron",
@@ -35,7 +38,18 @@
         "requires": "{Build()}"
     },
     "SST Night Expeditions":{
-        "requires": "{Night()}"
+        "requires": "{Night()}",
+        "connects_to": ["SST NE Ancient Arches", "SST NE Rugged Scaffold", "SST NE Meandering Slope"]
+    },
+    "SST NE Ancient Arches":{
+        "_comment": "TODO check what unlocks those in game",
+        "requires": "{Night(1)}"
+    },
+    "SST NE Rugged Scaffold":{
+        "requires": "{Night(1)}"
+    },
+    "SST NE Meandering Slope":{
+        "requires": "{Night(2)}"
     },
     "Last-Frost Cavern": {
         "connects_to": [],
@@ -98,7 +112,17 @@
         "requires": "{EventValue(Sparklium:1500)}"
     },
     "BA Night Expeditions":{
-        "requires": "{Night()}"
+        "requires": "{Night()}",
+        "connects_to": ["BA NE Fragrant Ravine", "BA NE Sunwashed Plateau", "BA NE Misshapen Pond"]
+    },
+    "BA NE Fragrant Ravine": {
+        "requires": "{Night(1)}"
+    },
+    "BA NE Sunwashed Plateau": {
+        "requires": "{Night(1)}"
+    },
+    "BA NE Misshapen Pond": {
+        "requires": "{Night(2)}"
     },
     "Blossoming Arcadia South": {
         "connects_to": ["Secluded Courtyard"],
@@ -213,7 +237,18 @@
         "requires": "{EventValue(Sparklium:4000)}"
     },
     "SS Night Expeditions": {
-        "requires": "{Night()}"
+        "requires": "{Night()}",
+        "connects_to": ["SS NE Blossoming Dunes", "SS NE Water's Edge", "SS NE The Sand Keep"]
+    },
+    "SS NE Blossoming Dunes": {
+        "requires": "{Night(1)}"
+    },
+    "SS NE Water's Edge": {
+        "_comment": "Drop 2",
+        "requires": "{Night(2)}"
+    },
+    "SS NE The Sand Keep": {
+        "requires": "{Night(3)}"
     },
     "Serene Shores SouthWest": {
         "connects_to": ["Serene Shores South", "Serene Shores West"],
@@ -327,18 +362,53 @@
     },
     "HH Night Expeditions":
     {
-        "connects_to": [],
-        "requires": "{Night()}"
+        "connects_to": ["HH NE Stargazer's Spot", "HH NE Feasting Center", "HH NE Foot of the Stairs"],
+        "requires": "{Night(0)}"
+    },
+    "HH NE Stargazer's Spot":
+    {
+        "_comment": "Drop 2",
+        "requires": "{Night(2)}"
+    },
+    "HH NE Feasting Center":
+    {
+        "_comment": "probably kitchen",
+        "requires": "{Night(3)}"
+    },
+    "HH NE Foot of the Stairs":
+    {
+        "requires": "{Night(4)}"
     },
     "Giant's Hearth":
     {
-        "connects_to": [],
+        "connects_to": ["GH Night Expeditions"],
         "requires": "{EventValue(Sparklium:11000)} and {Castaway(Bernard)} and {Castaway(Olimar)}"
     },
-    "Primordial Thicket":
-    {
-        "connects_to": [],
+    "GH Night Expeditions": {
+        "connects_to": ["GH NE Line of Logs", "GH NE Abandoned Throne"],
+        "requires": "{Night(0)}"
+    },
+    "GH NE Line of Logs": {
+        "_comment": "Drop 2",
+        "requires": "{Night(3)}"
+    },
+    "GH NE Abandoned Throne": {
+        "requires": "{Night(4)}"
+    },
+    "Primordial Thicket": {
+        "connects_to": ["PT Night Expeditions"],
         "requires": "{EventValue(Sparklium:13000)} and {Castaway(Bernard)} and {Castaway(Olimar)}"
+    },
+    "PT Night Expeditions": {
+        "requires": "{Night(0)}",
+        "connects_to": ["PT NE The Sylvan Gate", "PT NE Autumnal Gully"]
+    },
+    "PT NE The Sylvan Gate": {
+        "requires": "{Night(4)}"
+    },
+    "PT NE Autumnal Gully": {
+        "_comment": "Drop 2",
+        "requires": "{Night(5)}"
     },
     "Shipwreck Tale":
     {

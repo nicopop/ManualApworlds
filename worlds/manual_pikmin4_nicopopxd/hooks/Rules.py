@@ -15,7 +15,7 @@ from Utils import version_tuple
 # use_rulebuilder = version_tuple >= (0, 6, 7)
 from rule_builder.rules import HasFromListUnique, Rule, True_, False_, Has, HasAllCounts, HasAnyCount, \
 HasFromList, Or, And, AtLeast, HasAny, OptionFilter, resolve_field, FieldResolver
-from .Options import GlowPikminUsable, CanRequireMelee, NewGamePlus
+from .Options import GlowPikminUsable, CanRequireMelee, NewGamePlus, GlowSapLogic
 # from . import USE_FULL_RULES
 
 if TYPE_CHECKING:
@@ -33,6 +33,30 @@ class Night(Rule["ManualWorld"], game=game_name):
         pikmin = min(self.level * 2, 10)
         boosted= max(self.level, 2)
         return And(Castaway("Yonny"), Or(Has("Glow Pikmins", pikmin), Has("Glow Pikmins", boosted) & CanBoost())).resolve(world)
+
+CURE_ORDER = ("Battle", "Normal", "Battle", "Normal", "Normal", "Battle", "Normal", "Normal", "Battle")
+
+def _SapNeeded(count: int, Battle: bool = False) -> int:
+    leafling = "Battle" if Battle else "Normal"
+    indexes = [idx for idx, item in enumerate(CURE_ORDER) if item == leafling]
+    index = count - 1 # 1
+    if index > len(indexes):
+        return count + 4
+    return indexes[index]
+@dataclasses.dataclass()
+class Cure(Rule["ManualWorld"], game=game_name):
+    Amount: int = 1
+    Battle: bool = False
+    def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
+        Sap = _SapNeeded(self.Amount, self.Battle)
+        leafling = "Battle Leafling" if self.Battle else "Leafling"
+        rule: Rule["ManualWorld"] = And(
+            Has(leafling, self.Amount),
+            Has("Glow Sap", Sap, options=[OptionFilter(GlowSapLogic, 1)], filtered_resolution=True),
+            Has("Glow Sap IG", Sap))
+        UT = world.glitches_item_name or "UT OOL"
+        rule = rule | And(Has(UT), Has("Glow Sap IG", self.Amount))
+        return rule.resolve(world)
 
 def _RequiredPup(weight: int) -> int:
     import bisect
@@ -53,7 +77,8 @@ def _PupToWeight(item:int) -> int:
 class CompleteTreasureCategory(Rule["ManualWorld"], game=game_name):
     category: str
     def _instantiate(self, world: "ManualWorld") -> Rule.Resolved:
-        # TODO check if recent update made NGP trigger this on the first of each category or not at all or if its my save that is f'd
+        # DONE: check if recent update made NGP trigger this on the first of each category or not at all or if its my save that is f'd
+        # it was my save that got f'd by the update things still work normally on a new save
         return AllUniqueFromCategory(self.category).resolve(world)
 
 

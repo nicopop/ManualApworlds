@@ -34,8 +34,7 @@ def before_is_item_enabled(multiworld: MultiWorld, player: int, item:  dict[str,
         if item["name"] in remove_items.value:
             return False
 # endregion
-
-    return checkobject(multiworld, player, item)
+    return checkobject(multiworld, player, item, "Item")
 
 # Use this if you want to override the default behavior of is_option_enabled
 # Return True to enable the location, False to disable it, or None to use the default behavior
@@ -70,7 +69,7 @@ def before_is_event_enabled(multiworld: MultiWorld, player: int, event:  dict[st
     return before_is_location_enabled(multiworld, player, location, False)
 # endregion
 
-def checkobject(multiworld: MultiWorld, player: int, obj: dict[str, Any]) -> Optional[bool]:
+def checkobject(multiworld: MultiWorld, player: int, obj: dict[str, Any], obj_type: str = "Location") -> Optional[bool]:
     """Check if a Manual object as any category enabled/disabled
 
     Args:
@@ -82,6 +81,7 @@ def checkobject(multiworld: MultiWorld, player: int, obj: dict[str, Any]) -> Opt
         Optional[bool]: enabled or not, return None if no category are enable or disabled
     """
     world = cast("ManualWorld", multiworld.worlds[player])
+    from .Options import GlowSapLogic
 
     if obj.get("disabled"):
         return False
@@ -100,6 +100,15 @@ def checkobject(multiworld: MultiWorld, player: int, obj: dict[str, Any]) -> Opt
     resultYes = False
     resultNo = False
     categories = obj.get('category', [])
+
+    if "GlowSap" in categories:
+        glowsap: GlowSapLogic = getattr(world.options, "Glow_Sap_Items", GlowSapLogic(GlowSapLogic.default))
+        if (not glowsap.value
+            # or (obj_type == "Location" and glowsap == GlowSapLogic.option_items_only)
+            or (obj_type == "Item" and glowsap == GlowSapLogic.option_locations_only)):
+            return False
+
+
     for category in categories:
         result = before_is_category_enabled(multiworld, player, category)
         if result is not None:

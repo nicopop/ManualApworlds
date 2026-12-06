@@ -13,6 +13,9 @@
         "hidden": true,
         "yaml_option": ["Glow_Pikmin_In_Caves"]
     },
+    "GlowSap": {
+        "hidden": true
+    },
     "New Game Plus": {
         "hidden": true,
         "yaml_option": ["New Game Plus"]
@@ -142,6 +145,15 @@
         "hidden": true
     },
     "SS Complete": {
+        "hidden": true
+    },
+    "HH Complete": {
+        "hidden": true
+    },
+    "GH Complete": {
+        "hidden": true
+    },
+    "PT Complete": {
         "hidden": true
     }
 }

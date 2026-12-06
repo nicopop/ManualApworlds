@@ -40,7 +40,7 @@ def _SapNeeded(count: int, Battle: bool = False) -> int:
     leafling = "Battle" if Battle else "Normal"
     indexes = [idx for idx, item in enumerate(CURE_ORDER) if item == leafling]
     index = count - 1 # 1
-    if index > len(indexes):
+    if index >= len(indexes):
         return count + 4
     return indexes[index]
 @dataclasses.dataclass()

@@ -16,6 +16,7 @@ class metadata_class():
     def __init__(self, json: dict[str, Any], offset_size: int = 1000):
         self.extra_files = json.get("extra_files", [])
         self.ids_reserved = json.get("offset", offset_size)
+
 def recursively_find_files_to_load(data_table: list[dict[str, Any]]|dict[str, Any], offset: int = 0, offset_size: int = 1000, adjust_ids: bool = True) -> tuple[int, int]:
     from ..Helpers import load_data_file
     errors: list[str] = []

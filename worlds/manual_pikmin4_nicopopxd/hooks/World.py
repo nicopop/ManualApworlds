@@ -370,8 +370,10 @@ def after_fill_slot_data(slot_data: dict, world: "ManualWorld", multiworld: Mult
 def before_write_spoiler(world: "ManualWorld", multiworld: MultiWorld, spoiler_handle: TextIO) -> None:
     if getattr(world.options, "generate_region_diagram", False) and __debug__:
         from Utils import visualize_regions
+        from pathlib import Path
         state = multiworld.get_all_state(False)
         state.update_reachable_regions(world.player)
+        Path(".debug").mkdir(exist_ok=True)
         visualize_regions(multiworld.get_region(world.origin_region_name, world.player), f".debug/{world.game}_{world.player}.puml",
             regions_to_highlight=set(state.reachable_regions[world.player]), show_entrance_rules=True)
     pass

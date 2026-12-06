@@ -18,7 +18,7 @@
         "connects_to": ["Last-Frost Cavern", "Industrial Maze", "Hectic Hollows", "Crackling Cauldron",
          "Sun-Speckled Terrace South", "Sun-Speckled Terrace NorthWest", "Sun-Speckled Terrace South Island",
           "SST Night Expeditions"],
-        "requires": "{EventValue(Sparklium:300)}"
+        "requires": "{EventValue(Sparklium:300)} and {OptOne(Region Key:1)}"
     },
     "Sun-Speckled Terrace South":
     {
@@ -109,7 +109,7 @@
         "connects_to": ["Blossoming Arcadia Past West Central Bridge", "Blossoming Arcadia North",
             "Blossoming Arcadia NorthWest", "Blossoming Arcadia South", "BA Night Expeditions"
         ],
-        "requires": "{EventValue(Sparklium:1500)}"
+        "requires": "{EventValue(Sparklium:1500)} and {OptOne(Region Key:2)}"
     },
     "BA Night Expeditions":{
         "requires": "{Night()}",
@@ -234,7 +234,7 @@
 
     "Serene Shores": {
         "connects_to": ["Serene Shores SouthWest", "SS Night Expeditions"],
-        "requires": "{EventValue(Sparklium:4000)}"
+        "requires": "{EventValue(Sparklium:4000)} and {OptOne(Region Key:3)}"
     },
     "SS Night Expeditions": {
         "requires": "{Night()}",
@@ -358,7 +358,7 @@
     "Hero's Hideaway":
     {
         "connects_to": ["HH Night Expeditions"],
-        "requires": "{EventValue(Sparklium:7000)} and {Castaway(Bernard)}"
+        "requires": "{EventValue(Sparklium:7000)} and {Castaway(Bernard)} and {OptOne(Region Key:4)}"
     },
     "HH Night Expeditions":
     {
@@ -382,7 +382,7 @@
     "Giant's Hearth":
     {
         "connects_to": ["GH Night Expeditions"],
-        "requires": "{EventValue(Sparklium:11000)} and {Castaway(Bernard)} and {Castaway(Olimar)}"
+        "requires": "{EventValue(Sparklium:11000)} and {Castaways(Bernard; Olimar)} and {OptOne(Region Key:5)}"
     },
     "GH Night Expeditions": {
         "connects_to": ["GH NE Line of Logs", "GH NE Abandoned Throne"],
@@ -397,7 +397,7 @@
     },
     "Primordial Thicket": {
         "connects_to": ["PT Night Expeditions"],
-        "requires": "{EventValue(Sparklium:13000)} and {Castaway(Bernard)} and {Castaway(Olimar)}"
+        "requires": "{EventValue(Sparklium:13000)} and {Castaways(Bernard; Olimar)} and {OptOne(Region Key:6)}"
     },
     "PT Night Expeditions": {
         "requires": "{Night(0)}",
@@ -422,15 +422,15 @@
     },
     "ST Blossoming Arcadia": {
         "connects_to": ["ST Serene Shores"],
-        "requires": "|Ship Part:2| and {TODO(Create Events for ship parts)}"
+        "requires": "|Ship Part:2| and {TODO(Create Events for ship parts)} and {OptOne(ST Region Key:1)}"
     },
     "ST Serene Shores": {
         "connects_to": ["ST Hero's Hideaway"],
-        "requires": "|Ship Part:8|"
+        "requires": "|Ship Part:8| and {OptOne(ST Region Key:2)}"
     },
     "ST Hero's Hideaway":
     {
         "connects_to": [],
-        "requires": "|Ship Part:23|"
+        "requires": "|Ship Part:23| and {OptOne(ST Region Key:3)}"
     }
 }

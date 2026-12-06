@@ -287,10 +287,26 @@ class CaveKeyLogic(ChoiceIsRandom):
     option_one_key_per_cave = 2
     default = 2
 
+class RegionKeyLogic(ChoiceIsRandom):
+    """Do Regions require a Key before you can go to them"""
+    option_no_key = 0
+    option_yes = 1
+    option_only_base_game = 2
+    option_only_shipwreck_tale = 3
+    default = 0
+class RandomizedContent(ChoiceIsRandom):
+    """What Part of the game is Randomized"""
+    option_everything = 0
+    option_both_from_start = 1
+    option_only_base_game = 2
+    option_only_shipwreck_tale = 3
+    default = 0
+
 # This is called before any manual options are defined, in case you want to define your own with a clean slate or let Manual define over them
 def before_options_defined(options: dict[str, Type[Option[Any]]]) -> dict[str, Type[Option[Any]]]:
     options["New_Game_Plus"] = NewGamePlus
     options["Cave_Keys"] = CaveKeyLogic
+    options["Region_Keys"] = RegionKeyLogic
     options["Melee_Logic"] = CanRequireMelee
     options["Glow_Pikmin_In_Caves"] = GlowPikminUsable
     options["Glow_Sap_Items"] = GlowSapLogic

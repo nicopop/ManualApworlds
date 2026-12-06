@@ -94,14 +94,17 @@ def before_generate_early(world: "ManualWorld", multiworld: MultiWorld, player: 
     This is the earliest hook called during generation, before anything else is done.
     Use it to check or modify incompatible options, or to set up variables for later use.
     """
-    from .Options import NewGamePlus, GlowPikminUsable, CanRequireMelee, CaveKeyLogic
+    from .Options import NewGamePlus, GlowPikminUsable, CanRequireMelee, CaveKeyLogic, RegionKeyLogic, GlowSapLogic
 # region Init Options
     # Here I usually deal with options values and check for UT
     world.is_ut = cast(bool, getattr(multiworld, "generation_is_fake", False)) # type: ignore
     ngp = bool(getattr(world.options, "New_Game_Plus", NewGamePlus(NewGamePlus.default)))
     glow = bool(getattr(world.options, "Glow_Pikmin_In_Caves", GlowPikminUsable(GlowPikminUsable.default)))
-    melee = bool(getattr(world.options, "Melee_Logic", CanRequireMelee(CanRequireMelee.default)))
-    cave = cast(CaveKeyLogic, getattr(world.options, "Cave_Keys", CaveKeyLogic(CaveKeyLogic.default)))
+    Melee_Logic: CanRequireMelee = getattr(world.options, "Melee_Logic", CanRequireMelee(CanRequireMelee.default))
+    Glow_Sap_Items: GlowSapLogic = getattr(world.options, "Glow_Sap_Items", GlowSapLogic(GlowSapLogic.default))
+    Cave_Keys: CaveKeyLogic = getattr(world.options, "Cave_Keys", CaveKeyLogic(CaveKeyLogic.default))
+    Region_Keys: RegionKeyLogic = getattr(world.options, "Region_Keys", RegionKeyLogic(RegionKeyLogic.default))
+
     # evil_type = cast(EvilBiomeType, world.options.evil_biome) # type: ignore
     # biome_seed = cast(BiomeRdmSeed, world.options.biome_seed) # type: ignore
 
@@ -124,8 +127,11 @@ def before_generate_early(world: "ManualWorld", multiworld: MultiWorld, player: 
     def yn(boolean) -> str:
         return 'Yes' if bool(boolean) else 'No'
     if __debug__:
-        logging.info(f"#{player}, NGP: {yn(ngp)}, GlowPikmin: {yn(glow)}, Melee: {yn(melee)}, {cave}")
+        logging.info(f"#{player}, NGP: {yn(ngp)}, GlowPikmin: {yn(glow)}, GlowSap: {Glow_Sap_Items}, Melee: {Melee_Logic}, Cave: {Cave_Keys}, Region: {Region_Keys}")
 
+    if Region_Keys.value in [Region_Keys.option_yes, Region_Keys.option_only_base_game]:
+        if not ngp:
+            multiworld.local_early_items[player]["Region Key"] = 1
 
 # region spoiler_header
 # Something not in base Manual is write_spoiler_header which let you write stuff in the spoiler file just after
@@ -196,7 +202,23 @@ def before_create_items_place_items(item_pool: list, world: "ManualWorld", multi
     return item_pool
 
 # The item pool before starting items are processed, in case you want to see the raw item pool at that stage
-def before_create_items_starting(item_pool: list, world: "ManualWorld", multiworld: MultiWorld, player: int) -> list:
+def before_create_items_starting(item_pool: list[Item], world: "ManualWorld", multiworld: MultiWorld, player: int) -> list:
+    from .Options import NewGamePlus, GlowPikminUsable, CanRequireMelee, CaveKeyLogic, RegionKeyLogic, GlowSapLogic
+# region Init Options
+    # Here I usually deal with options values and check for UT
+    ngp = bool(getattr(world.options, "New_Game_Plus", NewGamePlus(NewGamePlus.default)))
+    # glow = bool(getattr(world.options, "Glow_Pikmin_In_Caves", GlowPikminUsable(GlowPikminUsable.default)))
+    # Melee_Logic: CanRequireMelee = getattr(world.options, "Melee_Logic", CanRequireMelee(CanRequireMelee.default))
+    # Glow_Sap_Items: GlowSapLogic = getattr(world.options, "Glow_Sap_Items", GlowSapLogic(GlowSapLogic.default))
+    # Cave_Keys: CaveKeyLogic = getattr(world.options, "Cave_Keys", CaveKeyLogic(CaveKeyLogic.default))
+
+    Region_Keys: RegionKeyLogic = getattr(world.options, "Region_Keys", RegionKeyLogic(RegionKeyLogic.default))
+
+    if Region_Keys.value in [Region_Keys.option_yes, Region_Keys.option_only_base_game] and ngp:
+        key = next(i for i in item_pool if i.name == "Region Key")
+        world.push_precollected(key)
+        remove_specific_item(item_pool, key)
+
     return item_pool
 
 # The item pool after starting items are processed but before filler is added, in case you want to see the raw item pool at that stage

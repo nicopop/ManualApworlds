@@ -124,18 +124,33 @@ def checkobject(multiworld: MultiWorld, player: int, obj: dict[str, Any], obj_ty
     return None
 
 def InitCategories(world: "ManualWorld"):
-    """Mark categories as Forced Enabled or Disabled based on options"""
-    from .Options import CaveKeyLogic, NewGamePlus
+    """Mark categories as **Forced** Enabled or Disabled based on options"""
+    from .Options import CaveKeyLogic, NewGamePlus, RegionKeyLogic, RandomizedContent
 
-    New_Game_Plus = getattr(world.options, "New_Game_Plus", NewGamePlus(NewGamePlus.default))
-    Cave_Keys = getattr(world.options, "Cave_Keys", CaveKeyLogic(CaveKeyLogic.default))
+    New_Game_Plus: NewGamePlus = getattr(world.options, "New_Game_Plus", NewGamePlus(NewGamePlus.default))
+    Cave_Keys: CaveKeyLogic = getattr(world.options, "Cave_Keys", CaveKeyLogic(CaveKeyLogic.default))
+    Region_Keys: RegionKeyLogic = getattr(world.options, "Region_Keys", RegionKeyLogic(RegionKeyLogic.default))
+    Rdm_Content: RandomizedContent = getattr(world.options, "Rdm_Content", RandomizedContent(RandomizedContent.default))
+    rdm_base_game = Rdm_Content.value != Rdm_Content.option_only_shipwreck_tale
+    rdm_st = Rdm_Content.value != Rdm_Content.option_only_base_game
 
     NGP = bool(New_Game_Plus.value)
-    set_category_status(world, 'New Game Plus', NGP)
-    set_category_status(world, 'Not New Game Plus', not NGP)
+    set_category_status(world, 'New Game Plus', NGP and rdm_base_game)
+    set_category_status(world, 'Not New Game Plus', not NGP and rdm_base_game)
     set_category_status(world, 'Disabled', False)
+
+    if not rdm_base_game:
+        set_category_status(world, 'BaseGame', False)
+    if not rdm_st:
+        set_category_status(world, 'Shipwreck Tale', False)
+
     if Cave_Keys == Cave_Keys.option_no_key:
         set_category_status(world, 'Cavern Keys', False)
+
+    if Region_Keys in [Region_Keys.option_no_key, Region_Keys.option_only_shipwreck_tale]:
+        set_category_status(world, 'RegionKeys', False)
+    if Region_Keys in [Region_Keys.option_no_key, Region_Keys.option_only_base_game]:
+        set_category_status(world, 'STRegionKeys', False)
 
 
 def create_category_status(world: "ManualWorld"):
